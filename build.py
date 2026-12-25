@@ -7,13 +7,13 @@ live=rd(O+'/live.json');old=rd(C+'/live.json')
 for k in ('weather','quakes','typhoon','air','sky','volcano'):   # 自動で取れる項目だけ、前回の値を引き継ぐ
   if k in old:live[k]=old[k]
 json.dump(live,open(O+'/live.json','w'),ensure_ascii=False)
-for f in ('world.json','more.json','cams.json','cloud.jpg','rain.png'):
+for f in ('world.json','more.json','cams.json','radio.json','cyber.json','news.json','market.json','nuke.json','cloud.jpg','rain.png'):
   if os.path.exists(f'{C}/{f}'):shutil.copy(f'{C}/{f}',O)
 if os.path.isdir(C+'/cam'):shutil.copytree(C+'/cam',O+'/cam',dirs_exist_ok=True)
-for s,a in (('auto','live.json'),('sky','live.json'),('globe','world.json'),('more','more.json'),('cams','cams.json'),('air','live.json')):
+for s,a in (('auto','live.json'),('sky','live.json'),('globe','world.json'),('more','more.json'),('cams','cams.json'),('air','live.json'),('radio','radio.json'),('cyber','cyber.json'),('news','news.json'),('market','market.json'),('nuke','nuke.json')):
   try:subprocess.run([sys.executable,f'{R}/scripts/{s}.py',a],cwd=O,timeout=420,check=True)
   except Exception as e:print(s,'failed',repr(e)[:200])
 shutil.rmtree(C+'/cam',ignore_errors=True)
 if os.path.isdir(O+'/cam'):shutil.copytree(O+'/cam',C+'/cam')
-for f in ('live.json','world.json','more.json','cams.json','cloud.jpg','rain.png'):
+for f in ('live.json','world.json','more.json','cams.json','radio.json','cyber.json','news.json','market.json','nuke.json','cloud.jpg','rain.png'):
   if os.path.exists(f'{O}/{f}'):shutil.copy(f'{O}/{f}',C)
