@@ -11,20 +11,27 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    # 予約実行は混雑で遅れるため、1回の起動で約10分おきに3回更新する
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3]
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - run: date +%s > "$RUNNER_TEMP/t0"
       - uses: actions/checkout@v7
       - uses: actions/cache@v6
         with:
           path: cache
-          key: data-${{ github.run_id }}-${{ github.run_attempt }}
+          key: data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.n }}
           restore-keys: data-
       - run: pip install --quiet pillow numpy
       - run: python build.py
@@ -32,5 +39,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out
+          name: pages-${{ matrix.n }}
       - id: deploy
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: pages-${{ matrix.n }}
+      - if: matrix.n != 3
+        run: |
+          s=$(( 570 - $(date +%s) + $(cat "$RUNNER_TEMP/t0") ))
+          if [ "$s" -gt 0 ]; then sleep "$s"; fi
