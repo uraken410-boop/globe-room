@@ -144,3 +144,9 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - 「動きのログ」は、前回と今回のデータの差だけを並べる（localStorage の gl-lg に500件、gl-lgs に前回の控え）。架空の行は作らない。同じフォルダに `events_log.json`（{ts,cat,sev,title,metric,source,coords,url} の配列）を置くと合流する。なければ何もしない
 - 無線：`active_signals.json`（{updated, signals:[{url か stationName, freqKhz, mode, snrDb, sourceType}]}）があれば「反応あり（LIVE）」を出す。30分より古いと LIVE と書かない。読み込んだ受信ログは画面の中だけで、保存も送信もしない
 - 受信ログを作る道具は `radio/`（Windows 向け Python）。軍の帯域は取り込まない。`rf_events.json` は公開しない
+
+## 統合タイムライン（main8.js の tl*、画面は `#tml`）
+- `timeline_events.json`（なければ手元のデータだけ）、足したファイル、動きのログ、発表の記録、船ごとの記録、GPSの日ごとの集計を同じ形にそろえて並べる。同じ出典、同じ日と題名は1つにする
+- 外からの文字は textContent だけで描き、リンクは http/https だけを開く
+- 「複合事象候補」は、別の種類の出来事が12時間以内（日付だけのものは同じ日）かつ250km以内のもの。関係があるとは書かない
+- 時刻のない発表は四角い印で、その日の昼の位置に置く
