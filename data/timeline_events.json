@@ -1,0 +1,923 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-27T00:24:57+09:00",
+ "events": [
+  {
+   "id": "evt-20261226-quake-105400",
+   "timestamp": "2026-12-26T10:54:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "大隅半島東方沖で地震（M4.2、最大震度2）",
+   "summary": "震源の深さ 20km。",
+   "entities": [],
+   "area": "大隅半島東方沖",
+   "coords": {
+    "lat": 31.3,
+    "lon": 131.6,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261226-senkaku-ccg",
+   "timestamp": "2026-12-26T09:20:00+09:00",
+   "category": "china",
+   "severity": 2,
+   "title": "尖閣周辺の接続水域に中国海警船3隻（63日連続）",
+   "summary": "第十一管区海上保安本部によると、尖閣諸島周辺の接続水域で機関砲搭載の「海警2501」「海警2304」「海警2308」の3隻が航行。「海警2301」は09:20ごろ接続水域を出域。",
+   "entities": [
+    "海警2501",
+    "海警2304",
+    "海警2308",
+    "海警2301"
+   ],
+   "area": "尖閣諸島周辺（接続水域）",
+   "coords": {
+    "lat": 25.75,
+    "lon": 123.5,
+    "precision": "area-center"
+   },
+   "sourceName": "八重山日報（第十一管区海上保安本部発表）",
+   "sourceUrl": "https://www.yaeyama-nippo.co.jp/article/37915",
+   "sourceType": "verified-news",
+   "timePrecision": "minute"
+  },
+  {
+   "id": "evt-20261225-quake-214906",
+   "timestamp": "2026-12-25T21:49:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "熊本県球磨地方で地震（M3.9、最大震度3）",
+   "summary": "震源の深さ 10km。",
+   "entities": [],
+   "area": "熊本県球磨地方",
+   "coords": {
+    "lat": 32.3,
+    "lon": 130.8,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261225-yaeyama-33a38204",
+   "timestamp": "2026-12-25T21:21:41+09:00",
+   "timePrecision": "minute",
+   "category": "china",
+   "severity": 2,
+   "title": "尖閣周辺に中国船４隻 62日連続航行",
+   "summary": "海警2501、海警2301などを確認。接続水域を航行。62日連続。",
+   "entities": [
+    "海警2501",
+    "海警2301"
+   ],
+   "area": "尖閣諸島周辺",
+   "coords": {
+    "lat": 25.75,
+    "lon": 123.5,
+    "precision": "area-center"
+   },
+   "sourceName": "八重山日報",
+   "sourceUrl": "https://www.yaeyama-nippo.co.jp/article/37871",
+   "sourceType": "verified-news"
+  },
+  {
+   "id": "evt-20261225-quake-080035",
+   "timestamp": "2026-12-25T08:00:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "神奈川県東部で地震（M4.3、最大震度3）",
+   "summary": "震源の深さ 100km。",
+   "entities": [],
+   "area": "神奈川県東部",
+   "coords": {
+    "lat": 35.4,
+    "lon": 139.5,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261225-mod-js-adc86e5d",
+   "timestamp": "2026-12-25T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（Y-9）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。Y-9。",
+   "entities": [
+    "Y-9"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261225_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261224-senkaku-4ships",
+   "timestamp": "2026-12-24T15:00:00+09:00",
+   "category": "china",
+   "severity": 2,
+   "title": "尖閣周辺接続水域に中国海警船4隻（61日連続）",
+   "summary": "第十一管区海上保安本部が南小島・魚釣島・久場島周辺の接続水域で機関砲搭載の「海警2501」「海警2301」「海警2304」「海警2308」の4隻を確認。",
+   "entities": [
+    "海警2501",
+    "海警2301",
+    "海警2304",
+    "海警2308"
+   ],
+   "area": "尖閣諸島周辺（接続水域）",
+   "coords": {
+    "lat": 25.73,
+    "lon": 123.54,
+    "precision": "area-center"
+   },
+   "sourceName": "宮古新報（第十一管区海上保安本部発表）",
+   "sourceUrl": "https://miyakoshinpo.com/87890/",
+   "sourceType": "verified-news",
+   "timePrecision": "minute",
+   "also": [
+    {
+     "name": "八重山日報",
+     "url": "https://www.yaeyama-nippo.co.jp/article/37826"
+    }
+   ]
+  },
+  {
+   "id": "evt-20261224-quake-105551",
+   "timestamp": "2026-12-24T10:55:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "愛媛県南予で地震（M4.0、最大震度2）",
+   "summary": "震源の深さ 40km。",
+   "entities": [],
+   "area": "愛媛県南予",
+   "coords": {
+    "lat": 33.5,
+    "lon": 132.4,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261224-jcg-policy",
+   "timestamp": "2026-12-24T00:00:00+09:00",
+   "category": "security",
+   "severity": 2,
+   "title": "新たな「海上保安能力強化に関する方針」決定",
+   "summary": "海上保安能力強化に関する関係閣僚会議において、尖閣領海警備能力や広域海洋監視能力など6分野を強化する新方針を決定・公表。",
+   "entities": [
+    "海上保安庁"
+   ],
+   "area": "日本周辺海域全般",
+   "coords": null,
+   "sourceName": "Jディフェンスニュース（海上保安庁の公表を紹介）",
+   "sourceUrl": "https://j-defense.ikaros.jp/docs/mod/006558.html",
+   "sourceType": "verified-news",
+   "timePrecision": "day"
+  },
+  {
+   "id": "evt-20261223-yaeyama-3adfbe5c",
+   "timestamp": "2026-12-23T19:42:51+09:00",
+   "timePrecision": "minute",
+   "category": "china",
+   "severity": 2,
+   "title": "尖閣周辺に中国船４隻 60日連続航行",
+   "summary": "海警2501、海警2301などを確認。接続水域を航行。60日連続。",
+   "entities": [
+    "海警2501",
+    "海警2301"
+   ],
+   "area": "尖閣諸島周辺",
+   "coords": {
+    "lat": 25.75,
+    "lon": 123.5,
+    "precision": "area-center"
+   },
+   "sourceName": "八重山日報",
+   "sourceUrl": "https://www.yaeyama-nippo.co.jp/article/37780",
+   "sourceType": "verified-news",
+   "also": [
+    {
+     "name": "宮古新報",
+     "url": "https://miyakoshinpo.com/87817/"
+    }
+   ]
+  },
+  {
+   "id": "evt-20261223-mod-js-7c376057",
+   "timestamp": "2026-12-23T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（Y-9）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。Y-9。",
+   "entities": [
+    "Y-9"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261223_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261223-mod-js-86544e55",
+   "timestamp": "2026-12-23T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "security",
+   "severity": 2,
+   "title": "ロシア海軍艦艇（ウダロイⅢ、ウダロイⅠ／与那国島－西表島間北東進）",
+   "summary": "統合幕僚監部がロシアの艦艇の動きを公表。ウダロイⅢ級駆逐艦、ウダロイⅠ級駆逐艦。与那国島－西表島間北東進。",
+   "entities": [
+    "ウダロイⅢ級駆逐艦",
+    "ウダロイⅠ級駆逐艦"
+   ],
+   "area": "与那国島－西表島間",
+   "coords": {
+    "lat": 24.42,
+    "lon": 123.38,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261223_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261222-yaeyama-a3f32d4e",
+   "timestamp": "2026-12-22T23:21:23+09:00",
+   "timePrecision": "minute",
+   "category": "china",
+   "severity": 2,
+   "title": "尖閣周辺に中国船４隻 59日連続航行",
+   "summary": "海警2501、海警2301などを確認。接続水域を航行。59日連続。",
+   "entities": [
+    "海警2501",
+    "海警2301"
+   ],
+   "area": "尖閣諸島周辺",
+   "coords": {
+    "lat": 25.75,
+    "lon": 123.5,
+    "precision": "area-center"
+   },
+   "sourceName": "八重山日報",
+   "sourceUrl": "https://www.yaeyama-nippo.co.jp/article/37771",
+   "sourceType": "verified-news"
+  },
+  {
+   "id": "evt-20261222-quake-035607",
+   "timestamp": "2026-12-22T03:56:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "鳥島近海で地震（M5.7、最大震度1）",
+   "summary": "震源の深さ 50km。",
+   "entities": [],
+   "area": "鳥島近海",
+   "coords": {
+    "lat": 29.4,
+    "lon": 141.7,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261222-mod-js-a4430b0f",
+   "timestamp": "2026-12-22T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "推定中国機",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。",
+   "entities": [],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261222_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261221-quake-155403",
+   "timestamp": "2026-12-21T15:54:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "千葉県東方沖で地震（M4.3、最大震度3）",
+   "summary": "震源の深さ 20km。",
+   "entities": [],
+   "area": "千葉県東方沖",
+   "coords": {
+    "lat": 35.8,
+    "lon": 140.9,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261221-mod-js-056f7c3a",
+   "timestamp": "2026-12-21T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（Y-9）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。Y-9。",
+   "entities": [
+    "Y-9"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261221_04.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261221-mod-js-7dae5ce6",
+   "timestamp": "2026-12-21T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 3,
+   "title": "中国海軍艦艇（空母「遼寧」ほか３隻／沖縄本島－宮古島間北西進）",
+   "summary": "統合幕僚監部が中国の艦艇の動きを公表。空母「遼寧」。沖縄本島－宮古島間北西進。",
+   "entities": [
+    "空母「遼寧」"
+   ],
+   "area": "沖縄本島－宮古島間",
+   "coords": {
+    "lat": 25.4,
+    "lon": 126.5,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261221_03.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261221-mod-js-8a001fbc",
+   "timestamp": "2026-12-21T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国海軍艦艇（ルーヤンⅢ、フユ／奄美大島－横当島間南西進）",
+   "summary": "統合幕僚監部が中国の艦艇の動きを公表。ルーヤンⅢ級駆逐艦、フユ級高速戦闘支援艦。奄美大島－横当島間南西進。",
+   "entities": [
+    "ルーヤンⅢ級駆逐艦",
+    "フユ級高速戦闘支援艦"
+   ],
+   "area": "奄美大島－横当島間",
+   "coords": {
+    "lat": 28.7,
+    "lon": 129.1,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261221_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261221-mod-js-c57d18d5",
+   "timestamp": "2026-12-21T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "security",
+   "severity": 1,
+   "title": "令和８年度日米豪共同離島等統合防災訓練の実施について",
+   "summary": "訓練や演習の公表。くわしくは出典へ。",
+   "entities": [],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261221_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261219-quake-111619",
+   "timestamp": "2026-12-19T11:16:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "福井県嶺北で地震（M4.0、最大震度3）",
+   "summary": "震源の深さ 10km。",
+   "entities": [],
+   "area": "福井県嶺北",
+   "coords": {
+    "lat": 35.9,
+    "lon": 136.6,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261217-mod-js-933ecaba",
+   "timestamp": "2026-12-17T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（Y-9）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。Y-9。",
+   "entities": [
+    "Y-9"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261217_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261217-ioto-pumice",
+   "timestamp": "2026-12-17T00:00:00+09:00",
+   "category": "disaster",
+   "severity": 2,
+   "title": "硫黄島沖の軽石状浮遊物に関する航行警報発出",
+   "summary": "海上保安庁が南方諸島の火山観測を実施し、硫黄島沖で軽石状の浮遊物を確認したため付近航行船舶向けに航行警報を発出。",
+   "entities": [
+    "海上保安庁",
+    "硫黄島沖"
+   ],
+   "area": "南方諸島・硫黄島沖",
+   "coords": {
+    "lat": 24.78,
+    "lon": 141.32,
+    "precision": "area-center"
+   },
+   "sourceName": "乗りものニュース（海上保安庁の公表を紹介）",
+   "sourceUrl": "https://trafficnews.jp/post/739006",
+   "sourceType": "verified-news",
+   "timePrecision": "day"
+  },
+  {
+   "id": "evt-20261216-quake-100202",
+   "timestamp": "2026-12-16T10:02:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 2,
+   "title": "小笠原諸島西方沖で地震（M6.0、最大震度2）",
+   "summary": "震源の深さ 560km。",
+   "entities": [],
+   "area": "小笠原諸島西方沖",
+   "coords": {
+    "lat": 27.5,
+    "lon": 139.1,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261216-mod-js-4498cbc4",
+   "timestamp": "2026-12-16T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "security",
+   "severity": 2,
+   "title": "ロシア海軍艦艇（ステレグシチー／対馬海峡北東進）",
+   "summary": "統合幕僚監部がロシアの艦艇の動きを公表。ステレグシチー級フリゲート。対馬海峡北東進。",
+   "entities": [
+    "ステレグシチー級フリゲート"
+   ],
+   "area": "対馬海峡",
+   "coords": {
+    "lat": 34.4,
+    "lon": 129.6,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261216_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261215-quake-112024",
+   "timestamp": "2026-12-15T11:20:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "沖縄本島近海で地震（M4.5、最大震度1）",
+   "summary": "震源の深さ 10km。",
+   "entities": [],
+   "area": "沖縄本島近海",
+   "coords": {
+    "lat": 26.2,
+    "lon": 129.7,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261214-quake-160214",
+   "timestamp": "2026-12-14T16:02:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "奄美大島北西沖で地震（M4.2、最大震度1）",
+   "summary": "震源の深さ 130km。",
+   "entities": [],
+   "area": "奄美大島北西沖",
+   "coords": {
+    "lat": 28.4,
+    "lon": 128.1,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261214-quake-015359",
+   "timestamp": "2026-12-14T01:53:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "岩手県沖で地震（M4.4、最大震度3）",
+   "summary": "震源の深さ 50km。",
+   "entities": [],
+   "area": "岩手県沖",
+   "coords": {
+    "lat": 39.3,
+    "lon": 142.1,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261214-mod-js-b9abe482",
+   "timestamp": "2026-12-14T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "security",
+   "severity": 2,
+   "title": "ロシア海軍艦艇（ステレグシチー／与那国島－西表島間北東進）",
+   "summary": "統合幕僚監部がロシアの艦艇の動きを公表。ステレグシチー級フリゲート。与那国島－西表島間北東進。",
+   "entities": [
+    "ステレグシチー級フリゲート"
+   ],
+   "area": "与那国島－西表島間",
+   "coords": {
+    "lat": 24.42,
+    "lon": 123.38,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261214_03.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261214-mod-js-6736dd6c",
+   "timestamp": "2026-12-14T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（Y-9）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。Y-9。",
+   "entities": [
+    "Y-9"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261214_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261211-quake-215837",
+   "timestamp": "2026-12-11T21:58:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 2,
+   "title": "浦河沖で地震（M5.0、最大震度4）",
+   "summary": "震源の深さ 90km。",
+   "entities": [],
+   "area": "浦河沖",
+   "coords": {
+    "lat": 41.7,
+    "lon": 142.0,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261207-mod-js-7ab7d43e",
+   "timestamp": "2026-12-07T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "security",
+   "severity": 2,
+   "title": "ロシア海軍艦艇（ステレグシチー／与那国島－西表島間南西進）",
+   "summary": "統合幕僚監部がロシアの艦艇の動きを公表。ステレグシチー級フリゲート。与那国島－西表島間南西進。",
+   "entities": [
+    "ステレグシチー級フリゲート"
+   ],
+   "area": "与那国島－西表島間",
+   "coords": {
+    "lat": 24.42,
+    "lon": 123.38,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261207_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261206-quake-052849",
+   "timestamp": "2026-12-06T05:28:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "奄美大島北東沖で地震（M4.1、最大震度2）",
+   "summary": "震源の深さ 70km。",
+   "entities": [],
+   "area": "奄美大島北東沖",
+   "coords": {
+    "lat": 29.4,
+    "lon": 129.9,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261204-mod-js-0820ccce",
+   "timestamp": "2026-12-04T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "security",
+   "severity": 2,
+   "title": "ロシア軍機（ロシア艦載ヘリ）",
+   "summary": "統合幕僚監部がロシアの機体の動きを公表。",
+   "entities": [],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261204_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261204-mod-js-e12407ea",
+   "timestamp": "2026-12-04T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（Y-9、TB-001）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。Y-9、TB-001。",
+   "entities": [
+    "Y-9",
+    "TB-001"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261204_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261203-quake-130150",
+   "timestamp": "2026-12-03T13:01:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 2,
+   "title": "熊本県熊本地方で地震（M4.5、最大震度4）",
+   "summary": "震源の深さ 10km。",
+   "entities": [],
+   "area": "熊本県熊本地方",
+   "coords": {
+    "lat": 32.5,
+    "lon": 130.6,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261203-mod-js-d5782af3",
+   "timestamp": "2026-12-03T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（TB-001）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。TB-001。",
+   "entities": [
+    "TB-001"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261203_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261203-mod-js-f8de666f",
+   "timestamp": "2026-12-03T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（H-6、Y-9）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。H-6、Y-9。",
+   "entities": [
+    "H-6",
+    "Y-9"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261203_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261202-mod-js-a77296fa",
+   "timestamp": "2026-12-02T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "security",
+   "severity": 2,
+   "title": "ロシア海軍艦艇（ステレグシチー／対馬海峡南西進）",
+   "summary": "統合幕僚監部がロシアの艦艇の動きを公表。ステレグシチー級フリゲート。対馬海峡南西進。",
+   "entities": [
+    "ステレグシチー級フリゲート"
+   ],
+   "area": "対馬海峡",
+   "coords": {
+    "lat": 34.4,
+    "lon": 129.6,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261202_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261202-mod-js-00848ba1",
+   "timestamp": "2026-12-02T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国海軍艦艇（レンハイ、ルーヤンⅢ、ジャンカイⅡ／対馬海峡南西進）",
+   "summary": "統合幕僚監部が中国の艦艇の動きを公表。レンハイ級駆逐艦、ルーヤンⅢ級駆逐艦、ジャンカイⅡ級フリゲート。対馬海峡南西進。",
+   "entities": [
+    "レンハイ級駆逐艦",
+    "ルーヤンⅢ級駆逐艦",
+    "ジャンカイⅡ級フリゲート"
+   ],
+   "area": "対馬海峡",
+   "coords": {
+    "lat": 34.4,
+    "lon": 129.6,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261202_01.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261201-quake-055948",
+   "timestamp": "2026-12-01T05:59:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "熊本県天草・芦北地方で地震（M3.4、最大震度3）",
+   "summary": "震源の深さ 10km。",
+   "entities": [],
+   "area": "熊本県天草・芦北地方",
+   "coords": {
+    "lat": 32.3,
+    "lon": 130.5,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261130-quake-121430",
+   "timestamp": "2026-11-30T12:08:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 3,
+   "title": "アリューシャン列島で地震（M7.5、最大震度0）",
+   "summary": "",
+   "entities": [],
+   "area": "アリューシャン列島",
+   "coords": {
+    "lat": 51.6,
+    "lon": 177.0,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261130-mod-js-799317dc",
+   "timestamp": "2026-11-30T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国軍機（Y-9）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。Y-9。",
+   "entities": [
+    "Y-9"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261130_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261129-quake-215007",
+   "timestamp": "2026-11-29T21:50:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "天草灘で地震（M3.8、最大震度3）",
+   "summary": "震源の深さ 10km。",
+   "entities": [],
+   "area": "天草灘",
+   "coords": {
+    "lat": 32.1,
+    "lon": 130.0,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261129-quake-131721",
+   "timestamp": "2026-11-29T13:17:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "沖縄本島近海で地震（M4.7、最大震度3）",
+   "summary": "震源の深さ 50km。",
+   "entities": [],
+   "area": "沖縄本島近海",
+   "coords": {
+    "lat": 26.3,
+    "lon": 127.4,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261128-quake-221813",
+   "timestamp": "2026-11-28T22:15:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 2,
+   "title": "カムチャツカ半島付近で地震（M6.8、最大震度1）",
+   "summary": "震源の深さ 180km。",
+   "entities": [],
+   "area": "カムチャツカ半島付近",
+   "coords": {
+    "lat": 53.6,
+    "lon": 158.2,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261127-quake-043332",
+   "timestamp": "2026-11-27T04:33:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "父島近海で地震（M5.5、最大震度2）",
+   "summary": "震源の深さ 30km。",
+   "entities": [],
+   "area": "父島近海",
+   "coords": {
+    "lat": 28.4,
+    "lon": 141.2,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  }
+ ]
+}
