@@ -6,7 +6,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);if(r.method!='GET')return;
   if(r.url==LIB){e.respondWith(caches.match(LIB).then(c=>c||fetch(r)));return}
   if(u.origin!=location.origin||!u.pathname.startsWith(new URL('./',location).pathname))return;
-  const big=/\/(world|japan|night)\.jpg$|sea\.png$|satellite\.js$|icon-/.test(u.pathname),cam=/\/(cam|hist)\//.test(u.pathname),key=r.mode=='navigate'&&!/\/(city|drill|tdoa)\.html$/.test(u.pathname)?new URL('./',location).href:u.origin+u.pathname;
+  const big=/\/(world|japan|night)\.jpg$|sea\.png$|satellite\.js$|icon-/.test(u.pathname),cam=/\/(cam|hist)\//.test(u.pathname),key=r.mode=='navigate'&&!/\/(city|drill|tdoa|osint)\.html$/.test(u.pathname)?new URL('./',location).href:u.origin+u.pathname;
   if(cam)return;                          // 写真と過去の記録は控えない（容量のため）
   const net=()=>fetch(r).then(s=>{if(s.ok&&s.status==200){const k=s.clone();caches.open(V).then(c=>c.put(key,k))}return s});
   if(big){e.respondWith(caches.match(key).then(c=>c||net()));return}

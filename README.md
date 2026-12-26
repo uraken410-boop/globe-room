@@ -113,3 +113,13 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 ## 「現在」ボタン（地図の右上、AIの左）
 - 民間の船は30分以内に信号が届いたものだけ。軍艦、海警、公船は、24時間・3日・7日のうちに発表か記録があったものだけにしぼる
 - 軍艦や海警のいまの位置は出さない。日付だけの記録は、その日の終わりから数える
+
+## 調査モード（site/osint.html と site/osint/、2026-12-26）
+- 部品：`schema.js`（共通の形 VesselState、船種、タグ、除外）、`nmea.js`（NMEA・CSV・JSONの読み取り）、`adapters.js`（データ元。Open Waters、Global Fishing Watch、ファイル・外部API、練習用）、`scheduler.js`（自動更新、待ち時間、制限時の停止）、`anomaly.js`（異常候補）、`store.js`（端末内の保存）、`intel.js`（文から場所と日時を取り出す）、`brief.js`（状況ブリーフ）、`app.js`（画面）
+- データ元を足すときは `{id,label,note,minInterval,fetch({bbox,signal})→VesselState[]}` を `ADAPTERS` に足すだけ。aisstream.io には依存しない
+- `dataQuality` は live / delayed / inferred / mock。練習用は鍵も色も分け、ブリーフから除く
+- 除外（schema.js の excluded）：すべての国の軍艦、中国以外の公船、個人の船、24m未満の漁船。取り込んだファイルにも同じ条件をかける。外した数は「絞る」に出す
+- 異常候補は点数、根拠、ほかの説明を必ず組で出す。違反や意図と書かない
+- AISHub 由来の位置は書き出しも送信もしない（store.js の outbound が座標を抜く）
+- GFW のトークンは sessionStorage だけ。リポジトリやコードに書かない。トークンでの実際の照会は未確認
+- MapLibre GL JS 6.23.1（BSD-3-Clause、`site/osint/vendor/LICENSE.txt`）
