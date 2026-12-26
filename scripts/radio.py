@@ -1,7 +1,7 @@
 # 受信機の公開一覧から、https対応で埋め込みを断っていないものを選ぶ（12時間おき）
 import concurrent.futures as cf,datetime,json,math,os,re,sys,urllib.request as U
 p=sys.argv[1];now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)));old=json.load(open(p)) if os.path.exists(p) else {}
-if old.get('list') and now-datetime.datetime.fromisoformat(old['updated'])<datetime.timedelta(hours=12):print('radio fresh');sys.exit()
+if old.get('v')==2 and old.get('list') and now-datetime.datetime.fromisoformat(old['updated'])<datetime.timedelta(hours=12):print('radio fresh');sys.exit()
 CC=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'countries.json')))
 def get(u,t=12):
   with U.urlopen(U.Request(u,headers={'User-Agent':'globe-room (personal dashboard)'}),timeout=t) as r:return r.read(3000000).decode('utf8','replace'),{k.lower():v for k,v in r.headers.items()}
@@ -53,5 +53,5 @@ def chk(x):
     return o
   except Exception:return
 with cf.ThreadPoolExecutor(20) as e:V=[v for v in e.map(chk,S) if v]
-assert len(V)>40;json.dump({'updated':now.replace(microsecond=0).isoformat(),'url':'https://www.receiverbook.de/','list':V},open(p,'w'),ensure_ascii=False,separators=(',',':'))
+assert len(V)>40;json.dump({'v':2,'updated':now.replace(microsecond=0).isoformat(),'url':'https://www.receiverbook.de/','list':V},open(p,'w'),ensure_ascii=False,separators=(',',':'))
 print('radio',len(V),'air',sum(1 for v in V if v.get('air')))
