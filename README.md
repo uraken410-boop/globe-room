@@ -16,6 +16,7 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 
 - `site/brief.json` … 朝のまとめ。`date`、`time`、`title`、`items`（[分野, 文, [[出典名, URL], …]]）
 - `site/live.json` の `summary`・`events`・`fleet`・`numbers`・`sar` と `site/manual.json` … 艦船、周辺国の動き、尖閣、政府の発表
+- 上の2つは、自動作業が **`page-data` ブランチ**の `data/brief.json`、`data/ships.json`、`data/manual.json` に書く（main には書かない）。`build.py` が約10分おきに読み、新しい方を使う。`site/` の値は、読めないときの控え
 
 
 ## 追加した収集（2026-12-26）

@@ -4,6 +4,26 @@ R=os.path.dirname(os.path.abspath(__file__));O=os.path.join(R,'out');C=os.path.j
 shutil.rmtree(O,ignore_errors=True);shutil.copytree(os.path.join(R,'site'),O);os.makedirs(C,exist_ok=True)
 rd=lambda p:json.load(open(p)) if os.path.exists(p) else {}
 live=rd(O+'/live.json');old=rd(C+'/live.json')
+# 自動作業が書いたデータは page-data ブランチから読む（main には書かない決まり）。読めなければ前の控え、それもなければ site/ の値を使う
+def hand(f,need,when):
+  import urllib.request as ur
+  ok=lambda d:isinstance(d,dict) and all(isinstance(d.get(k),t) for k,t in need.items())
+  L=[]
+  try:
+    d=json.load(ur.urlopen(ur.Request('https://raw.githubusercontent.com/uraken410-boop/globe-room/page-data/data/'+f,headers={'User-Agent':'globe-room/1.0'}),timeout=15))
+    if ok(d):L.append(d)
+    else:print('page-data',f,'形が違うので使わない')
+  except Exception as e:print('page-data',f,repr(e)[:80])
+  d=rd(f'{C}/hand-{f}')
+  if ok(d):L.append(d)
+  if not L:return
+  d=max(L,key=when)   # 新しい方を使う（同じなら、いま読んだもの）
+  json.dump(d,open(f'{C}/hand-{f}','w'),ensure_ascii=False);return d
+SH=hand('ships.json',dict(updated=str,summary=str,events=list,fleet=list,numbers=dict,sar=dict),lambda d:d['updated'])
+if SH:live.update({k:SH[k] for k in ('summary','events','fleet','numbers','sar')})
+for f,n,w in (('manual.json',dict(updated=str,senkaku=dict,gov=list),lambda d:d['updated']),('brief.json',dict(date=str,title=str,items=list),lambda d:d['date']+str(d.get('time',''))[-20:])):
+  d=hand(f,n,w)
+  if d:json.dump(d,open(f'{O}/{f}','w'),ensure_ascii=False)
 for k in ('weather','quakes','typhoon','air','sky','volcano'):   # 自動で取れる項目だけ、前回の値を引き継ぐ
   if k in old:live[k]=old[k]
 json.dump(live,open(O+'/live.json','w'),ensure_ascii=False)
