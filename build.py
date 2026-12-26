@@ -9,6 +9,19 @@ for k in ('weather','quakes','typhoon','air','sky','volcano'):   # 自動で取�
 json.dump(live,open(O+'/live.json','w'),ensure_ascii=False)
 for f in ('world.json','more.json','cams.json','radio.json','cyber.json','news.json','video.json','watch.json','market.json','nuke.json','diff.json','cams2.json','pla.json','gnss.json','theater.json','naval.json','wind.json','wind.bin','events.json','gates.json','cloud.jpg','rain.png'):
   if os.path.exists(f'{C}/{f}'):shutil.copy(f'{C}/{f}',O)
+# タイムライン：1時間おきの記録（timeline-data ブランチ）を使い、読めなければ前の控え、なければ手元の data/ を使う
+def tl():
+  import urllib.request as ur
+  ok=lambda d:isinstance(d,dict) and isinstance(d.get('events'),list) and d['events']
+  try:
+    d=json.load(ur.urlopen(ur.Request('https://raw.githubusercontent.com/uraken410-boop/globe-room/timeline-data/data/timeline_events.json',headers={'User-Agent':'globe-room/1.0'}),timeout=15))
+    if ok(d):json.dump(d,open(C+'/timeline_events.json','w'),ensure_ascii=False);return d
+  except Exception as e:print('timeline',repr(e)[:80])
+  for p in (C+'/timeline_events.json',R+'/data/timeline_events.json'):
+    d=rd(p)
+    if ok(d):return d
+T=tl()
+if T:json.dump(T,open(O+'/timeline_events.json','w'),ensure_ascii=False)
 for d in ('cam','hist'):
   if os.path.isdir(f'{C}/{d}'):shutil.copytree(f'{C}/{d}',f'{O}/{d}',dirs_exist_ok=True)
 LB=dict(naval='艦艇の発表',auto='天気・地震・台風',sky='空と火山',globe='世界の出来事',more='鉄道・道路など',cams='カメラ',cams2='世界のカメラ',wind='風（GFS）',events='出来事',air='民間機',radio='無線局',cyber='サイバー',news='ニュース',video='動画',watch='サイト見張り',pla='台湾・尖閣の動き',gnss='GPSの乱れ',gates='海峡の通過数',theater='北と南の海',market='市場',nuke='原子力',diff='前との差',snap='過去の控え')

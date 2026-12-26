@@ -144,3 +144,9 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - 「動きのログ」は、前回と今回のデータの差だけを並べる（localStorage の gl-lg に500件、gl-lgs に前回の控え）。架空の行は作らない。同じフォルダに `events_log.json`（{ts,cat,sev,title,metric,source,coords,url} の配列）を置くと合流する。なければ何もしない
 - 無線：`active_signals.json`（{updated, signals:[{url か stationName, freqKhz, mode, snrDb, sourceType}]}）があれば「反応あり（LIVE）」を出す。30分より古いと LIVE と書かない。読み込んだ受信ログは画面の中だけで、保存も送信もしない
 - 受信ログを作る道具は `radio/`（Windows 向け Python）。軍の帯域は取り込まない。`rf_events.json` は公開しない
+
+## タイムラインのデータ（scripts/scrape_timeline.py）
+- `.github/workflows/update-timeline.yml` が60分おきに公開情報を巡回し、変化があったときだけ `timeline-data` ブランチの `data/timeline_events.json` に記録する（main には書かない）。`build.py` がそれを画面の `timeline_events.json` にする
+- 巡回先は `scripts/timeline_sources.json`。1サイト1.5秒以上あけ、10秒で打ち切り、読めない所は飛ばす。すべて読めないときは前のまま残す
+- 記事の本文は写さない。発表に時刻がないものは `timePrecision: "day"` にして、時刻を作らない。自衛隊、海保、米軍の動きは載せず、訓練などの公表は題名だけにする
+- 手元で試す：`python scripts/scrape_timeline.py --self-test`（通信なし）、`--dry-run`（書かずに新着を表示）、何も付けなければ更新

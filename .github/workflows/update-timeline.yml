@@ -1,0 +1,41 @@
+name: タイムラインを更新
+# 60分おきに公開情報を巡回し、変化があったときだけ timeline-data ブランチへ記録する。main には書かない（CLAUDE.md の決まり）
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: timeline
+  cancel-in-progress: false
+jobs:
+  timeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: 前回の記録を持ってくる
+        run: |
+          if git fetch --depth 1 origin timeline-data; then
+            mkdir -p data
+            git show FETCH_HEAD:data/timeline_events.json > /tmp/t.json && python3 -c "import json;assert json.load(open('/tmp/t.json'))['events']" && cp /tmp/t.json data/timeline_events.json
+            git show FETCH_HEAD:data/timeline_archive.json > /tmp/a.json 2>/dev/null && cp /tmp/a.json data/timeline_archive.json || true
+          fi
+      - run: python3 scripts/scrape_timeline.py --self-test
+      - run: python3 scripts/scrape_timeline.py
+      - name: 変化があったときだけ記録する
+        run: |
+          W="$RUNNER_TEMP/td"
+          if git fetch --depth 1 origin timeline-data; then
+            git worktree add "$W" FETCH_HEAD
+          else
+            git worktree add --detach "$W" && git -C "$W" checkout --orphan timeline-data && git -C "$W" rm -rfq .
+          fi
+          mkdir -p "$W/data" && cp data/timeline_*.json "$W/data/"
+          cd "$W" && git add data
+          if git diff --cached --quiet; then echo "変化なし"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "タイムラインを更新 $(TZ=Asia/Tokyo date '+%m/%d %H:%M')"
+          git push origin HEAD:refs/heads/timeline-data
