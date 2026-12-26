@@ -11,6 +11,7 @@ CD={'空母':'CV','ミサイル巡洋艦':'CG','ミサイル駆逐艦':'DDG','�
 KIND='|'.join(sorted(CD,key=len,reverse=True))
 SHIP=re.compile(r'(?:([ァ-ヴー・IVX]+級)(改)?)?('+KIND+r')(?:「([^」\d]+)」)?(?:(\d+)隻)?\(艦番号((?:「\d+」(?:及び|、|・)?)+)\)')
 DATE=r'(?:(\d+)月)?(\d+)日\([日月火水木金土]\)'
+rom=lambda c:re.sub('III|II|IV|I',lambda m:{'III':'Ⅲ','II':'Ⅱ','IV':'Ⅳ','I':'Ⅰ'}[m[0]],c)
 def tm(s):
   m=re.search(r'(午前|午後)(\d+)時',s)
   return None if '正午' not in s and not m else 12 if '正午' in s else int(m[2])%12+(12 if m[1]=='午後' else 0)
@@ -49,7 +50,7 @@ def parse(t):
       c=re.search(r'の?計(\d+)隻',s)
       if c and int(c[1])!=len(sh) or not c and len(sh)>1 and not re.search(r'\d+隻',s):return None
       cur=ds;grp=[(x[0],x[4]) for x in sh]
-      for x in sh:O.setdefault((x[0],x[4]),[x,[]])
+      for x in sh:O.setdefault((x[0],x[4]),[(x[0],rom(x[1]),*x[2:]),[]])
       r=re.search(r'('+'|'.join(REF)+r')の([東西南北]{1,3})約(\d+)km',s);d=re.search(r'([東西南北]{1,2})進する',s);h=tm(s)
       if r and d and d[1] in D8:rec={'t':ds.isoformat()+(f'T{h:02d}:00' if h is not None else ''),'ref':r[1],'brg':r[2],'km':int(r[3]),'to':d[1]}
       else:rec=None
@@ -88,7 +89,7 @@ def usni(title,link,body):
       for s in re.split(r'(?<=[a-z\)]\.) (?=[A-Z])',l):
         for c in re.findall(r'\((CVN-\d+|LHA-\d+|LHD-\d+)\)',s):
           if c in done or c not in CAP:continue
-          if re.search(r'returned to|homecoming|departed (?:from )?(?:San Diego|Norfolk)|maintenance|workups?|pre-deployment',s):done.add(c);continue
+          if re.search(r'\breturned\b|homecoming|departed (?:from )?(?:San Diego|Norfolk)|maintenance|workups?|pre-deployment',s):done.add(c);continue
           pl=h if h not in('Japan',) else s
           p=next((k for k in PORT if k in pl or (re.search(r'\b(in port|pulled into|port (?:visit|call)|moored)\b',s) and k in s)),None);z=None
           if p:z=(p,*PORT[p],0)
@@ -139,7 +140,7 @@ def main(p):
         f=next((f for f in F if f['nation']==na and f['no']==no),None)
         if not f:f={'nation':na,'no':no,'cls':cl or '級名の発表なし','kind':ki,'code':CD[ki],'name':nm,'s':[]};F.append(f)
         dup=lambda x:'route' in x and any(y.get('route')==x['route'] and y.get('dir')==x['dir'] and abs((datetime.date.fromisoformat(y['t'][:10])-datetime.date.fromisoformat(x['t'][:10])).days)<2 for y in f['s'])
-        f['s']=sorted(f['s']+[{**x,'url':u} for x in rec if not dup(x)],key=lambda x:x['t'])
+        f['s']=sorted(f['s']+[{**x,'url':u} for x in rec if not dup(x)],key=lambda x:x['t'] if 'T' in x['t'] else x['t']+'T23:59')
       x=v['r'][0];q=next((r for r in x[5][::-1] if 'route' in r),None);N=len(v['r']);E.insert(0,{'date':v['d'],'who':x[0],'kind':'ship','text':f'{x[2]}{"など" if N>1 else ""}{N}隻の動きを発表','route':q['route'] if q else '','dir':q['dir'] if q else 1,'src':'統合幕僚監部（自動）','url':u})
     D['events']=sorted(E,key=lambda e:e['date'],reverse=True);D['navy_ok']=L.get('ok');json.dump(D,open('live.json','w'),ensure_ascii=False)
     if os.path.exists('pub.json'):
