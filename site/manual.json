@@ -1,7 +1,7 @@
 {
 "senkaku": {
-"asof": "2026-12-24",
-"days": 61,
+"asof": "2026-12-25",
+"days": 62,
 "count": 4,
 "ships": [
 "海警2501",
@@ -95,10 +95,15 @@
 "2026-12-24",
 4,
 61
+],
+[
+"2026-12-25",
+4,
+62
 ]
 ],
 "src": "八重山日報（第11管区海上保安本部の発表）",
-"url": "https://www.yaeyama-nippo.co.jp/article/37826",
+"url": "https://www.yaeyama-nippo.co.jp/article/37871",
 "coast": "https://www.kaiho.mlit.go.jp/mission/senkaku/senkaku.html"
 },
 "gov": [
@@ -138,5 +143,5 @@
 "url": "https://japanese.cri.cn/2026/12/17/ARTI1797500341429947"
 }
 ],
-"updated": "2026-12-26T05:55:00+09:00"
+"updated": "2026-12-26T11:10:27+09:00"
 }
