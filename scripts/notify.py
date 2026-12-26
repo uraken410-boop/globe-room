@@ -27,10 +27,17 @@ for k,t,m,u,pr in A:
   if k in seen:continue
   if O.get('on') and T and n<5:
     try:U.urlopen(U.Request(H,data=json.dumps({'topic':T,'title':t[:90],'message':m[:300],'click':u,'priority':pr}).encode(),headers={'Content-Type':'application/json'}),timeout=20).read();n+=1
-    except Exception as e:print('notify failed',type(e).__name__);continue
+    except Exception as e:print('notify failed',getattr(e,'code',type(e).__name__));continue
   seen[k]=now.isoformat(timespec='seconds')
 if T and not O.get('on'):
   try:U.urlopen(U.Request(H,data=json.dumps({'topic':T,'title':'地球情報管制室','message':'通知がつながりました。これから新しい動きを知らせます。','click':W}).encode(),headers={'Content-Type':'application/json'}),timeout=20).read();O['on']=1;n+=1
-  except Exception as e:print('notify failed',type(e).__name__)
-if not T:O.pop('on',None)
+  except Exception as e:print('notify failed',getattr(e,'code',type(e).__name__))
+if not T:
+  O.pop('on',None)
+  if 'probe' not in O:   # 送り先が決まる前に、GitHubから送れるかだけを使い捨ての宛先で1回確かめる
+    import secrets
+    try:O['probe']=U.urlopen(U.Request(H,data=json.dumps({'topic':'probe'+secrets.token_hex(12),'message':'probe'}).encode(),headers={'Content-Type':'application/json'}),timeout=20).status
+    except Exception as e:O['probe']=getattr(e,'code',type(e).__name__)
+    print('notify probe',O['probe'])
 O['seen']=dict(sorted(seen.items(),key=lambda x:x[1])[-600:]);json.dump(O,open(p,'w'),ensure_ascii=False);print('notify','on' if T else 'no topic','found',len(A),'sent',n)
+json.dump({'ntfy':bool(O.get('on')),'ais':any(x[-1]=='a' for x in rd('ais.json').get('list',[])),'updated':now.isoformat(timespec='seconds')},open('status.json','w'))
