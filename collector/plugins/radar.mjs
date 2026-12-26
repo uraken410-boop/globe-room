@@ -1,0 +1,10 @@
+// Cloudflare Radar：周りの国と地域の通信障害。無料のトークンが必要（環境変数 CLOUDFLARE_API_TOKEN）
+import { http } from '../lib.mjs';
+const CC = { JP: ['日本', 26.2, 127.7], TW: ['台湾', 24, 121], CN: ['中国', 26, 118.5], KR: ['韓国', 35.5, 128], PH: ['フィリピン', 16, 121], VN: ['ベトナム', 16, 108], HK: ['香港', 22.3, 114.2], MO: ['マカオ', 22.2, 113.5], KP: ['北朝鮮', 39, 125.8], RU: ['ロシア', 47, 142.7], GU: ['グアム', 13.5, 144.8], MP: ['北マリアナ諸島', 15.2, 145.7], PW: ['パラオ', 7.5, 134.6], FM: ['ミクロネシア', 6.9, 158.2] };
+const CAUSE = { CABLE_CUT: '海底ケーブルなどの切断', POWER_OUTAGE: '停電', WEATHER: '天候', EARTHQUAKE: '地震', GOVERNMENT_DIRECTED: '政府の指示', TECHNICAL_PROBLEM: '技術的な問題', MAINTENANCE: '保守', UNKNOWN: '不明' };
+export default { id: 'radar', async run({ env, out }) {
+  const h = { Authorization: 'Bearer ' + env.CLOUDFLARE_API_TOKEN }, B = 'https://api.cloudflare.com/client/v4/radar/', get = async p => { const j = await (await http(B + p, { headers: h })).json(); if (!j.success) throw new Error('応答が正しくない'); return j.result; };
+  const a = await get('annotations/outages?dateRange=28d&limit=100&format=json'), t = await get('traffic_anomalies/locations?dateRange=7d&limit=50&format=json'), L = [];
+  for (const x of a.annotations || []) for (const c of x.locations || []) if (CC[c]) L.push({ id: 'cf' + x.id + c, cc: c, n: CC[c][0], lat: CC[c][1], lon: CC[c][2], t0: x.startDate, t1: x.endDate || null, cause: CAUSE[x.outage?.outageCause] || x.outage?.outageCause || '不明', cable: x.outage?.outageCause === 'CABLE_CUT', scope: x.scope || '', url: /^https?:/.test(x.linkedUrl) ? x.linkedUrl : 'https://radar.cloudflare.com/outage-center' });
+  const an = (t.trafficAnomalies || []).filter(x => CC[x.clientCountryAlpha2]).map(x => ({ cc: x.clientCountryAlpha2, n: CC[x.clientCountryAlpha2][0], k: +x.value })); const o = { credit: 'Cloudflare Radar（CC BY-NC 4.0）', list: L, anomalies: an }, old = out.read('radar.json', {}); if (JSON.stringify([old.list, old.anomalies]) !== JSON.stringify([L, an])) out.write('radar.json', { t: Date.now(), ...o }); return { count: L.length };
+} };

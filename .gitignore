@@ -1,3 +1,10 @@
 cache/
 out/
 __pycache__/
+collector/data/
+collector/inbox/
+collector/watchlist.json
+radio/data/
+radio/inbox/
+.env
+site/collect/

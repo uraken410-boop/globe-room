@@ -1,0 +1,17 @@
+{
+  "//": "ここに足すだけで巡回先が増える。type: rss / scrape / api、rank: A（公的な一次情報）〜F（信頼度を判断できない）、every は分",
+  "sources": [
+    { "id": "yaeyama",  "name": "八重山日報",       "url": "https://www.yaeyama-nippo.co.jp/feed", "type": "rss", "every": 30, "rank": "B", "area": ["先島諸島", "尖閣"], "preset": "ya" },
+    { "id": "miyako",   "name": "宮古新報",         "url": "https://miyakoshinpo.com/feed/", "type": "rss", "every": 30, "rank": "B", "area": ["先島諸島"], "preset": "mi" },
+    { "id": "cna-ml",   "name": "中央社（両岸）",   "url": "https://feeds.feedburner.com/rsscna/mainland", "type": "rss", "every": 20, "rank": "B", "area": ["台湾海峡"], "preset": "ot" },
+    { "id": "cna-en",   "name": "Focus Taiwan",     "url": "https://feeds.feedburner.com/rsscna/engnews", "type": "rss", "every": 20, "rank": "B", "area": ["台湾海峡"], "preset": "ot" },
+    { "id": "gma",      "name": "GMA News",         "url": "https://data.gmanetwork.com/gno/rss/news/nation/feed.xml", "type": "rss", "every": 30, "rank": "B", "area": ["南シナ海"], "preset": "ot" },
+    { "id": "philstar", "name": "Philstar",         "url": "https://www.philstar.com/rss/nation", "type": "rss", "every": 30, "rank": "B", "area": ["南シナ海"], "preset": "ot" },
+    { "id": "taipei",   "name": "Taipei Times",     "url": "https://www.taipeitimes.com/xml/index.rss", "type": "rss", "every": 60, "rank": "B", "area": ["台湾海峡"], "preset": "ot" },
+    { "id": "gcaptain", "name": "gCaptain",         "url": "https://gcaptain.com/feed/", "type": "rss", "every": 60, "rank": "B", "area": ["全体"], "preset": "ot" },
+    { "id": "splash",   "name": "Splash247",        "url": "https://splash247.com/feed/", "type": "rss", "every": 60, "rank": "B", "area": ["全体"], "preset": "ot" },
+    { "id": "amti",     "name": "CSIS AMTI",        "url": "https://amti.csis.org/feed/", "type": "rss", "every": 360, "rank": "B", "area": ["南シナ海"], "preset": "ot" },
+    { "id": "_example_scrape", "name": "（例）HTMLの一覧", "url": "https://example.com/news/", "type": "scrape", "link": "/news/\\d+", "every": 120, "rank": "C", "area": [], "preset": "ot", "enabled": false },
+    { "id": "_example_api", "name": "（例）JSON API", "url": "https://example.com/api/items", "type": "api", "map": { "list": "items", "title": "title", "text": "body", "url": "link", "date": "published_at" }, "every": 60, "rank": "C", "area": [], "preset": "ot", "enabled": false }
+  ]
+}

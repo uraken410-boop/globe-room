@@ -1,5 +1,5 @@
 # 公開データを取り直して out/ に画面一式を作る。GitHub Actions が10分おきに動かす
-import json,os,shutil,subprocess,sys
+import json,os,shutil,subprocess,sys,time
 R=os.path.dirname(os.path.abspath(__file__));O=os.path.join(R,'out');C=os.path.join(R,'cache')
 shutil.rmtree(O,ignore_errors=True);shutil.copytree(os.path.join(R,'site'),O);os.makedirs(C,exist_ok=True)
 rd=lambda p:json.load(open(p)) if os.path.exists(p) else {}
@@ -11,9 +11,20 @@ for f in ('world.json','more.json','cams.json','radio.json','cyber.json','news.j
   if os.path.exists(f'{C}/{f}'):shutil.copy(f'{C}/{f}',O)
 for d in ('cam','hist'):
   if os.path.isdir(f'{C}/{d}'):shutil.copytree(f'{C}/{d}',f'{O}/{d}',dirs_exist_ok=True)
+LB=dict(naval='艦艇の発表',auto='天気・地震・台風',sky='空と火山',globe='世界の出来事',more='鉄道・道路など',cams='カメラ',cams2='世界のカメラ',wind='風（GFS）',events='出来事',air='民間機',radio='無線局',cyber='サイバー',news='ニュース',video='動画',watch='サイト見張り',pla='台湾・尖閣の動き',gnss='GPSの乱れ',gates='海峡の通過数',theater='北と南の海',market='市場',nuke='原子力',diff='前との差',snap='過去の控え')
+ps={x['id']:x for x in (rd(C+'/pystat.json') or [])}
 for s,a in (('naval','naval.json'),('auto','live.json'),('sky','live.json'),('globe','world.json'),('more','more.json'),('cams','cams.json'),('cams2','cams2.json'),('wind','wind.json'),('events','events.json'),('air','live.json'),('radio','radio.json'),('cyber','cyber.json'),('news','news.json'),('video','video.json'),('watch','watch.json'),('pla','pla.json'),('gnss','gnss.json'),('gates','gates.json'),('theater','theater.json'),('market','market.json'),('nuke','nuke.json'),('diff','diff.json'),('snap','')):
-  try:subprocess.run([sys.executable,f'{R}/scripts/{s}.py',a]+([C] if s=='gates' else []),cwd=O,timeout=420,check=True)
-  except Exception as e:print(s,'failed',repr(e)[:200])
+  t=time.time();ps.setdefault(s,{});ps[s].update(id=s,label=LB.get(s,s),t=int(t*1000))
+  try:
+   subprocess.run([sys.executable,f'{R}/scripts/{s}.py',a]+([C] if s=='gates' else []),cwd=O,timeout=420,check=True);ps[s].update(ok=True,lastOk=int(t*1000))
+  except Exception as e:ps[s].update(ok=False,errors=ps[s].get('errors',0)+1);print(s,'failed',repr(e)[:200])
+json.dump(list(ps.values()),open(C+'/pystat.json','w'),ensure_ascii=False)
+# 裏の収集（collector/）。失敗しても、前に集めた分をそのまま出す
+if os.path.isdir(C+'/collect/public'):shutil.copytree(C+'/collect/public',O+'/collect',dirs_exist_ok=True)
+try:
+  subprocess.run(['node',R+'/collector/run.mjs','--once','--profile','public','--site',O,'--out',O,'--cache',C],timeout=300,check=True,env={**os.environ,'COLLECT_STORE':'ndjson'})
+except Exception as e:print('collector failed',repr(e)[:200])
+if os.path.isdir(O+'/collect'):shutil.rmtree(C+'/collect/public',ignore_errors=True);shutil.copytree(O+'/collect',C+'/collect/public')
 for d in ('cam','hist'):
   shutil.rmtree(f'{C}/{d}',ignore_errors=True)
   if os.path.isdir(f'{O}/{d}'):shutil.copytree(f'{O}/{d}',f'{C}/{d}')

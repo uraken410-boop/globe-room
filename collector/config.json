@@ -1,0 +1,22 @@
+{
+  "//": "間隔は分。profile: public=GitHub Actions（公開ページ）、local=手元のPC。鍵は環境変数だけに置く",
+  "sources": {
+    "adsb":      { "label": "ADS-B（民間の定期便）",    "every": 3,    "profile": ["local"], "staleMin": 15 },
+    "local":     { "label": "手元の受信ログ",           "every": 0.1,  "profile": ["local"], "staleMin": 60 },
+    "marine":    { "label": "波と風（Open-Meteo）",     "every": 60,   "profile": ["local", "public"], "dayQuota": 10000, "staleMin": 180 },
+    "intel":     { "label": "公開情報の巡回",           "every": 10,   "profile": ["local", "public"], "staleMin": 120 },
+    "radar":     { "label": "通信障害（Cloudflare Radar）", "every": 30, "profile": ["local", "public"], "env": "CLOUDFLARE_API_TOKEN", "staleMin": 120 },
+    "firms":     { "label": "熱源（NASA FIRMS）",       "every": 60,   "profile": ["local", "public"], "env": "FIRMS_MAP_KEY", "staleMin": 360 },
+    "msil":      { "label": "海しるAPI v3",             "every": 720,  "profile": ["local", "public"], "env": "MSIL_API_KEY", "staleMin": 2880 },
+    "sanctions": { "label": "船舶の一覧（OpenSanctions）", "every": 360, "profile": ["local", "public"], "staleMin": 2160 },
+    "ais":       { "label": "AIS（Open Waters）",      "every": 1,    "profile": ["local"], "dayQuota": 2000, "staleMin": 10 }
+  },
+  "bbox": [116, 18, 132, 36],
+  "straits": { "宮古海峡": [124.5, 24, 128, 26.8], "台湾海峡": [117.5, 22.5, 121.8, 26.5], "大隅海峡": [129.8, 30.2, 131.6, 31.6], "対馬海峡": [128, 33.2, 130.8, 35.4], "バシー海峡": [119.5, 18.8, 123, 22.3] },
+  "points": [["宮古海峡", 25.4, 126.3], ["台湾海峡", 24.6, 119.6], ["大隅海峡", 30.9, 130.8], ["対馬海峡", 34.4, 129.8], ["バシー海峡", 21.0, 121.3], ["津軽海峡", 41.3, 140.3], ["宗谷海峡", 45.7, 142.0], ["与那国島の沖", 24.4, 122.8], ["石垣港の沖", 24.2, 124.1], ["那覇港の沖", 26.2, 127.5]],
+  "msil": { "base": "https://api.msil.go.jp/arcgis/rest/services/FeatureService/v3", "layers": [{ "id": "offshore_installation", "label": "海上構造物", "layer": 0 }] },
+  "local": { "dir": "./inbox", "host": "127.0.0.1", "port": 8787, "keepDays": 30 },
+  "tiers": { "score": 70, "coolMin": 60, "lowQuota": 0.2, "stretch": 4, "scanNm": 30, "thinNm": 3, "thinMin": 60 },
+  "digest": { "hourJst": 7, "alertScore": 75, "coolHours": 6 },
+  "llm": { "model": "claude-haiku-5-5", "maxPerRun": 8 }
+}

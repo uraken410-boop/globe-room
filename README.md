@@ -133,3 +133,9 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 ## 座標（site/osint/coords.js、grid.js、export.js）
 - WGS84。UTM は Krüger 級数（6次）、MGRS は1mまで。外部APIもライブラリも使わない。基準値は PROJ（pyproj）で作り、画面の「座標」→「検算」で確かめられる
 - 書き出しは元の緯度経度を残し、`utm_zone,utm_easting,utm_northing,mgrs` を足す。Open Waters の航跡は対象外（AISHub の規約）
+
+## 裏の収集と、その画面（collector/、2026-12-26）
+- くわしくは `collector/README.md`。公開側が書くのは `collect/` の集計、天気、障害、公開情報、船舶の一覧（OpenSanctions、CC BY-NC 4.0）だけ
+- 共通部品：`quality.js`（品質ゲート）、`tiers.js`（優先度と、枠が減ったときの間延ばし）、`cases.js`・`providers.js`（事案カード）、`identity.js`（身元カード）
+- 事案の照会結果は「一致あり／一致なし／データ未到達／照会に失敗」を必ず分ける
+- 公開情報の自動ピンは、場所・日付・船の種類が読めたものだけ。それ以外は「要手動確認」に入れ、地図に出さない。自衛隊、海保、米軍の動きは拾わない

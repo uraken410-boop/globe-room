@@ -35,6 +35,16 @@ jobs:
           restore-keys: data-
       - run: pip install --quiet pillow numpy eccodes h3 pypdf
       - run: python build.py
+        env:   # 使う人だけ、リポジトリの Settings → Secrets → Actions に入れる。なければ、その項目を飛ばす
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+          MSIL_API_KEY: ${{ secrets.MSIL_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NOTIFY_DISCORD: ${{ secrets.NOTIFY_DISCORD }}
+          NOTIFY_SLACK: ${{ secrets.NOTIFY_SLACK }}
+          NOTIFY_ZAPIER: ${{ secrets.NOTIFY_ZAPIER }}
+          NOTIFY_POST: ${{ secrets.NOTIFY_POST }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
