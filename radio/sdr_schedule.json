@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "tasks": [
+    { "id": "volmet-8828", "enabled": false, "target": "kiwisdr", "host": "example.kiwisdr.example", "port": 8073, "freqKhz": 8828, "bandwidthHz": 2700, "mode": "USB", "maxSeconds": 90, "intervalMinutes": 60, "priority": 2, "note": "東京ボルメット（航空気象、公開の放送）。host は使ってよい公開受信機に書きかえる" },
+    { "id": "home-7090", "enabled": true, "target": "local", "freqKhz": 7090, "bandwidthHz": 2700, "mode": "LSB", "maxSeconds": 180, "intervalMinutes": 0, "priority": 1, "note": "自分の受信機。録音はSDRソフトが行い、inbox に置く" }
+  ]
+}

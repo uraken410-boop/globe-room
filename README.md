@@ -139,3 +139,8 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - 共通部品：`quality.js`（品質ゲート）、`tiers.js`（優先度と、枠が減ったときの間延ばし）、`cases.js`・`providers.js`（事案カード）、`identity.js`（身元カード）
 - 事案の照会結果は「一致あり／一致なし／データ未到達／照会に失敗」を必ず分ける
 - 公開情報の自動ピンは、場所・日付・船の種類が読めたものだけ。それ以外は「要手動確認」に入れ、地図に出さない。自衛隊、海保、米軍の動きは拾わない
+
+## 動きのログと無線の追加（main8.js、2026-12-27）
+- 「動きのログ」は、前回と今回のデータの差だけを並べる（localStorage の gl-lg に500件、gl-lgs に前回の控え）。架空の行は作らない。同じフォルダに `events_log.json`（{ts,cat,sev,title,metric,source,coords,url} の配列）を置くと合流する。なければ何もしない
+- 無線：`active_signals.json`（{updated, signals:[{url か stationName, freqKhz, mode, snrDb, sourceType}]}）があれば「反応あり（LIVE）」を出す。30分より古いと LIVE と書かない。読み込んだ受信ログは画面の中だけで、保存も送信もしない
+- 受信ログを作る道具は `radio/`（Windows 向け Python）。軍の帯域は取り込まない。`rf_events.json` は公開しない

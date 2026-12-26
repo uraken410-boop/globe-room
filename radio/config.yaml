@@ -1,0 +1,28 @@
+# 受信ログの自動整理（rf_pipeline.py）の設定
+inbox: ./inbox              # SDRソフトの録音（WAV）やデコーダの出力（CSV/JSON/TXT/LOG）を置くフォルダ
+data: ./data                # 控え（SQLite）と、切り出した音声
+output: ./data/rf_events.json
+station_name: 自宅の受信機
+timezone_of_files: UTC      # ファイル名の時刻。日本時間なら Asia/Tokyo
+poll_seconds: 5
+keep_days: 14
+max_events: 5000
+
+whisper:
+  enabled: true
+  model: small              # tiny / base / small / medium / large-v3（大きいほど正確で遅い）
+  device: auto              # auto / cpu / cuda
+  compute_type: auto        # CPUなら int8 が軽い
+  language: ""              # 空なら自動判定。ja / en など
+
+vad:                        # 声のある区間だけを切り出す
+  frame_ms: 30
+  over_floor_db: 9          # 静かな時の音量より、これだけ大きければ「声あり」
+  min_seconds: 0.6
+  join_gap_seconds: 1.0
+  max_seconds: 120
+
+kiwi:
+  enabled: false            # true にすると sdr_schedule.json の kiwisdr の予約を実行する
+  recorder: ""              # kiwirecorder.py の場所（例 C:\tools\kiwiclient\kiwirecorder.py）
+  schedule: ./sdr_schedule.json
