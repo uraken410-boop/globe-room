@@ -33,8 +33,11 @@ jobs:
           path: cache
           key: data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.n }}
           restore-keys: data-
-      - run: pip install --quiet pillow numpy
+      - run: pip install --quiet pillow numpy websockets
       - run: python build.py
+        env:
+          AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
