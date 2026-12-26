@@ -28,8 +28,17 @@ def one(k):
   return o
 def news():
   O=L.get('news',{});V={x['u']:x for x in O.get('list',[])};e=int(re.search(r'(\d{14})',get(B+'lastupdate-translation.txt').decode())[1]);u=datetime.timezone.utc;T=datetime.datetime.strptime(str(e),'%Y%m%d%H%M%S').replace(tzinfo=u);K=[]
-  while len(K)<64 and T.strftime('%Y%m%d%H%M%S')>O.get('cur',''):K.append(T.strftime('%Y%m%d%H%M%S'));T-=datetime.timedelta(minutes=15)
+  while len(K)<64 and T.strftime('%Y%m%d%H%M%S')>(O.get('cur','') if 'jp' in L else ''):K.append(T.strftime('%Y%m%d%H%M%S'));T-=datetime.timedelta(minutes=15)
   with cf.ThreadPoolExecutor(5) as x:A=[a for r in x.map(one,K) for a in r]
+  CT=[('災害・気象',r'地震|津波|台風|大雨|豪雨|大雪|噴火|警報|避難|土砂|洪水|寒波|気象庁|猛暑|震度|積雪'),('防衛・安保',r'自衛隊|防衛|米軍|安保|ミサイル|海警|尖閣|領海|領空|護衛艦|軍事|北朝鮮|台湾|戦闘機|弾道'),('沖縄・九州',r'沖縄|那覇|石垣|宮古島|与那国|八重山|先島|九州|熊本|福岡|長崎|鹿児島|宮崎|大分|佐賀'),('経済',r'株|円安|円高|日銀|物価|賃上げ|企業|決算|関税|経済|金利|投資|輸出|市場|値上げ|半導体|景気'),('科学・IT',r'ＡＩ|AI|人工知能|宇宙|ロケット|JAXA|ＪＡＸＡ|NASA|研究|大学|サイバー|衛星|スマホ|量子|ロボット|発見'),('政治',r'首相|内閣|国会|自民|立憲|維新|選挙|知事|議員|法案|政府|外相|官房|与党|野党|予算'),('社会',r'逮捕|事故|火災|裁判|判決|警察|死亡|事件|容疑|停電|鉄道|学校|病院|行方不明|送検')]
+  G={x['u']:x for x in L.get('jp',{}).get('list',[])};H={re.sub(r'\W','',x['t'])[:12] for x in G.values()}
+  for k,s,url,t in A:
+    t=re.sub(r'\s+',' ',t).strip();t=re.split(r'\s?[|｜]\s?|\s-\s|\s[:：]\s|[:：](?=[^：]*(?:新聞|ニュース|コム|オンライン|デジタル|新聞社)$)',t)[0].strip();h=re.sub(r'\W','',t)[:12]
+    t=re.sub(r'^(ASCII\.jp|動画)[:：]','',t)
+    if len(t)<12 or h in H or NG.search(t) or re.search(r'ameblo|note\.com|fc2|hatena|livedoor|jcp\.or|jimin|komei|cdp-|ishin|prtimes|atpress|gendai|asagei|cyzo|jprime',s) or re.search(r'ラグビー|駅伝|スポーツ|サッカー|野球|模型|イベント開催|株式会社',t) or re.search(r'[<>]|芸能|ドラマ|アイドル|俳優|女優|競馬|占い|レシピ|グルメ|PR TIMES|プレスリリース|セール|キャンペーン|予想|選手|監督|優勝|歌手|映画|アニメ|ゲーム|新発売|不倫|結婚|グラビア',t):continue
+    g=[n for n,q in CT if re.search(q,t)]
+    if g:H.add(h);G[url]={'t':t[:90],'u':url,'s':s[:40],'g':g[:2],'d':datetime.datetime.strptime(k,'%Y%m%d%H%M%S').replace(tzinfo=u).astimezone(Z).isoformat()}
+  L['jp']={'time':iso,'cat':[n for n,_ in CT],'list':sorted((x for x in G.values() if x['d']>(now-datetime.timedelta(hours=36)).isoformat()),key=lambda x:x['d'],reverse=True)[:260]}
   for k,s,url,t in A:
     t=re.sub(r'\s+',' ',t).strip();t=re.split(r'\s?[|｜]\s?|\s-\s|\s[:：]\s|[:：](?=[^：]*(?:新聞|ニュース|コム|オンライン|デジタル|新聞社)$)',t)[0].strip();w=where(t)
     if len(t)<10 or not w or not KEY.search(t) or NG.search(t) or re.search(r'[<>]',t) or any(t[:9]==x['t'][:9] for x in V.values() if x['u']!=url):continue
