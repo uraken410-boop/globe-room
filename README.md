@@ -23,3 +23,8 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - `scripts/wind.py` 世界の風の予報（NOAA GFS）。`wind.json` と `wind.bin`
 - `scripts/events.py` 報道から機械が集計した出来事の場所（GDELT）。誤りを含むことがある
 - `scripts/radio.py` OpenWebRX の一覧を rx-tx.info からも読む
+
+## いまの船（AIS）
+- 見ている端末が Open Waters AIS から直接読む。位置をこのリポジトリや公開ページのファイルに保存しない（AISHub の規約で、位置データの再配布は禁止）
+- 画面に「Data: AISHub contributors」とリンクを必ず出す。非営利の利用に限る
+- 軍、官公庁、種類の分からない船、24m未満の漁船、ヨットは表示しない
