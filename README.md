@@ -17,9 +17,3 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - `site/brief.json` … 朝のまとめ。`date`、`time`、`title`、`items`（[分野, 文, [[出典名, URL], …]]）
 - `site/live.json` の `summary`・`events`・`fleet`・`numbers`・`sar` と `site/manual.json` … 艦船、周辺国の動き、尖閣、政府の発表
 
-## 鍵が要るもの（なくても動きます）
-
-Settings → Secrets and variables → Actions に入れます。ファイルやチャットには書きません。
-
-- `NTFY_TOPIC` … スマホ通知（ntfy）の送り先の名前
-- `AISSTREAM_KEY` … 商船の位置（aisstream.io）の鍵
