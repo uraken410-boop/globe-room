@@ -37,3 +37,7 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - 端末が直接つなぐもの：地震と津波（P2P地震情報のWebSocket）、世界の地震（USGS、1分ごと）、暗号資産（KrakenのWebSocket）、船（Open Waters AIS、約1分ごと）
 - それ以外は約10分ごとに作り直し、画面は `stamp.json` を1分ごとに見て、変わったファイルだけ読み直す
 - `scripts/video.py`：報道各社の公式YouTubeの新着。埋め込みを許可している動画だけ。`scripts/news.py` の `jp`：日本語の見出しを分野ごとに集計
+
+## 船の写真、SNS
+- 船の写真は、端末が Wikimedia Commons を IMO番号で探す（同じ名前の別の船を出さないため）。造った会社などは Wikidata。撮影者とライセンスを必ず出す
+- SNS：Bluesky の公式アカウント（本人確認済み）を端末が直接読む。X は、利用者が貼った投稿だけを公式の埋め込みで出す（取得や転載はしない）
