@@ -40,7 +40,7 @@ def one(c):
     else:
       t=b.decode('utf8','replace')
       if t[:6000].count('\ufffd')>5:t=b.decode('cp932','replace')
-      t=re.sub(r'<!--.*?-->|<(script|style)\b.*?</\1>','',t,flags=re.S);A=list(re.finditer(r'<a\b[^>]*?href="([^"#]+)"[^>]*>(.*?)</a>',t,re.S))
+      t=re.sub(r'<!--.*?-->|<(script|style)\b.*?</\1>','',t,flags=re.S);A=list(re.finditer(r'<a\b[^>]*?href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>',t,re.S))
       for i,m in enumerate(A):
         a=strip(m[2])
         if len(a)<10 or len(V)>=60:continue
@@ -49,9 +49,11 @@ def one(c):
         if d:V.append((re.sub(r'^\s*(?:20\d\d|令和\s*\d+)\s*年\s*\d+\s*月\s*\d+\s*日(?:\s*公表)?\s*','',a),Q.urljoin(u,html.unescape(m[1]).strip()),d))
     o=[];S=set()
     for t,l,d in V:
-      l=l.replace('http://','https://',1)
-      if not t or not d or not l.startswith('https://') or l in S or d>now.date()+datetime.timedelta(days=1) or (now.date()-d).days>45 or re.search(r'！！！|採用|募集|入札|落札|公売|求人|人事',t):continue
-      S.add(l);q=old.get((n,l));o.append({'s':n,'g':g,'t':re.sub(r'[（(]?PDF形式?[^)）]*[)）]?','',t).strip()[:110],'u':l,'d':d.isoformat(),'f':q['f'] if q else (iso if keep else '')})
+      if '.mod.gov.cn/' not in l:l=l.replace('http://','https://',1)   # 中国国防部は https がない
+      # 自衛隊・米軍の艦艇や航空機の動きを伝える題名は載せない
+      if g in('中国の発表','海の動き') and re.search(r'(?i:\btransit|sails? (?:through|into)|\bdeploy(?:s|ed|ment)?\b)|\bJS [A-Z]|\bUSS\b|Fleet (?:and Marine )?Tracker|Western Pacific Pulse',t):continue
+      if not t or not d or not l.startswith(('https://','http://eng.mod.gov.cn/')) or l in S or d>now.date()+datetime.timedelta(days=1) or (now.date()-d).days>45 or re.search(r'！！！|採用|募集|入札|落札|公売|求人|人事',t):continue
+      S.add(l);q=old.get((n,l));o.append({'s':n,'g':g,'t':re.sub(r'\s*20\d\d-\d\d-\d\d[ \d:]*$|[（(]?PDF形式?[^)）]*[)）]?','',t).strip()[:110],'u':l,'d':d.isoformat(),'f':q['f'] if q else (iso if keep else '')})
     o=sorted(o,key=lambda x:x['d'],reverse=True)[:15]
     return n,o or keep,{'lm':lm,'ok':iso,'er':'' if o else '新着を読み取れませんでした'}
   except Exception as e:return n,keep,{**s0,'er':'読み込めませんでした（'+(str(e.code) if hasattr(e,'code') else type(e).__name__)+'）'}

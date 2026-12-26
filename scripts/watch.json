@@ -11,4 +11,9 @@
 ["JPCERT/CC", "サイバー", "https://www.jpcert.or.jp/rss/jpcert.rdf", "rss"],
 ["米国CISA", "サイバー", "https://www.cisa.gov/news.xml", "rss"],
 ["IAEA", "世界", "https://www.iaea.org/feeds/topnews", "rss"],
-["JAXA", "宇宙", "https://www.jaxa.jp/rss/press_j.rdf", "rss"]]
+["JAXA", "宇宙", "https://www.jaxa.jp/rss/press_j.rdf", "rss"],
+["CSIS AMTI", "海の動き", "https://amti.csis.org/feed/", "rss"],
+["USNI News", "海の動き", "https://news.usni.org/feed", "rss"],
+["Naval News", "海の動き", "https://www.navalnews.com/feed/", "rss"],
+["Covert Shores", "海の動き", "https://www.hisutton.com/feed.xml", "rss"],
+["中国国防部（英語）", "中国の発表", "http://eng.mod.gov.cn/2025xb/P/index.html", "html"]]
