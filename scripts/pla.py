@@ -2,7 +2,7 @@
 # 中国・ロシアの公表された動きだけ。民間船の一覧（参演民船）は使わない
 import concurrent.futures as cf,datetime,json,math,os,re,sys,urllib.request as U
 p=sys.argv[1];Z=datetime.timezone(datetime.timedelta(hours=9));now=datetime.datetime.now(Z);iso=now.replace(microsecond=0).isoformat();L=json.load(open(p)) if os.path.exists(p) else {}
-if L.get('v')==2 and now-datetime.datetime.fromisoformat(L['updated'])<datetime.timedelta(minutes=58):print('pla fresh');sys.exit()
+if L.get('v')==3 and now-datetime.datetime.fromisoformat(L['updated'])<datetime.timedelta(minutes=58):print('pla fresh');sys.exit()
 B='https://pla-tracker.twreporter.org/api/v1/';N=14
 def get(u):return json.load(U.urlopen(U.Request(B+u,headers={'User-Agent':'globe-room/1.0 (+https://github.com/uraken410-boop/globe-room)'}),timeout=60))
 def rdp(P,e):
@@ -23,7 +23,7 @@ def lines(g):
 JT={'無人機':'無人機','主戰機':'戦闘機','主、輔戰機':'戦闘機と支援機','輔戰機':'支援機','直升機':'ヘリコプター','轟炸機':'爆撃機'}
 G={'china-coast-guard':'c','china-law-enforcement':'l','china-research':'r'}
 def nm(s):
-  s=re.sub(r'\s+',' ',s or '').strip();m=re.match(r'(?:CHINA ?COAST ?GUARD|HAI ?JING|CCG) ?(\d+)$',s,re.I)
+  s=re.sub(r'\s+',' ',s or '').strip();m=re.match(r'(?:CH(?:INA|IAN) ?COAST ?GUARD|HAI ?JING|CCG) ?(\d+)$',s,re.I)
   if m:return '海警'+m[1]
   for a,b in(('ZHONG ?GUO ?YU ?ZHENG','中国漁政'),('ZHONG ?GUO ?HAI ?JIAN','中国海監'),('HAI ?XUN','海巡'),('XIANG ?YANG ?HONG','向陽紅'),('HAI ?YANG ?DI ?ZHI','海洋地質')):
     m=re.match(a+r' ?(.*)$',s,re.I)
@@ -33,7 +33,7 @@ I=get('ships/index.json')['files'];D={}
 for f in I:
   q=f['parameters']
   if q['group'] in G:D.setdefault(q['date'],[]).append((q['group'],f['href']))
-days=sorted(D)[-N:];new=days[-2:];cg={d:v for d,v in (L.get('cg',{}) if L.get('v')==2 else {}).items() if d in days and d not in new}
+days=sorted(D)[-N:];new=days[-2:];cg={d:v for d,v in (L.get('cg',{}) if L.get('v')==3 else {}).items() if d in days and d not in new}
 def day(d):
   o=[]
   for g,h in D[d]:
@@ -63,4 +63,4 @@ for f in get('japan/assets.geojson')['features']:
   g=[flat(l,3) for l in lines(f['geometry']) if len(l)>1]
   if g:jp.append([q['activity_date'],q.get('activity_end') or '',q['category'][0],q['country_code'],q.get('hull_number') or '',(q.get('class_name') or {}).get('en-US') or '',(q.get('aircraft_type') or {}).get('en-US') or q.get('hull_code') or '',q.get('count') or 1,round(q.get('accuracy_km') or 0),q['source_pdf'],g])
 assert cg and tw
-json.dump({'v':2,'updated':iso,'src':'報導者 The Reporter, Taiwan（CC BY 4.0）','cg':dict(sorted(cg.items())),'tw':tw,'ar':dict(sorted(ar.items())),'jp':jp},open(p,'w'),ensure_ascii=False,separators=(',',':'));print('pla',len(cg),len(jp))
+json.dump({'v':3,'updated':iso,'src':'報導者 The Reporter, Taiwan（CC BY 4.0）','cg':dict(sorted(cg.items())),'tw':tw,'ar':dict(sorted(ar.items())),'jp':jp},open(p,'w'),ensure_ascii=False,separators=(',',':'));print('pla',len(cg),len(jp))
