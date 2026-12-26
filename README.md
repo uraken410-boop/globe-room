@@ -123,3 +123,13 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - AISHub 由来の位置は書き出しも送信もしない（store.js の outbound が座標を抜く）
 - GFW のトークンは sessionStorage だけ。リポジトリやコードに書かない。トークンでの実際の照会は未確認
 - MapLibre GL JS 6.23.1（BSD-3-Clause、`site/osint/vendor/LICENSE.txt`）
+
+## 海峡の通過数（scripts/gates.py → gates.json）
+- 7つの海峡に引いた線を横切った船を、1時間ごと、向き・船種・船籍別に数える。外に出すのは集計だけ
+- 判定に使う船の番号と位置は `cache/gates_pos.json` に最長6時間だけ置く。配布物（site、out）には入れない
+- 受信できる船がほぼいない海峡（宮古、大隅など）は「受信なし」と出す。0隻とは書かない
+- ケーブル付近の低速（anomaly.js の `cable`）は、`infra.json` の OpenStreetMap の線との距離で見る。線は目安
+
+## 座標（site/osint/coords.js、grid.js、export.js）
+- WGS84。UTM は Krüger 級数（6次）、MGRS は1mまで。外部APIもライブラリも使わない。基準値は PROJ（pyproj）で作り、画面の「座標」→「検算」で確かめられる
+- 書き出しは元の緯度経度を残し、`utm_zone,utm_easting,utm_northing,mgrs` を足す。Open Waters の航跡は対象外（AISHub の規約）

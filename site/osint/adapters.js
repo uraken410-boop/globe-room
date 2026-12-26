@@ -24,7 +24,7 @@ export async function owMcp(name, args, signal) {
 const owv = (p, at) => vessel({ ...p, lastPositionAt: p.seen, typeCode: p.type, feed: p.source }, 'openwaters', at);
 export const openwaters = {
   id: 'openwaters', label: 'Open Waters AIS', note: 'いまの船。広い範囲はまとめて取得し、航跡・船名検索・受信状況はMCPを使う', credit: ['Data: AISHub contributors', 'https://www.aishub.net'], minInterval: 60, mode: 'auto',
-  async fetch({ bbox, signal, max = 6 }) {
+  async fetch({ bbox, signal, max = 20 }) {
     const at = new Date().toISOString(), out = [];
     if (this.mode === 'mcp') { const [w, s, e, n] = bbox, a = (e - w) * (n - s); if (a > 100) throw new SourceError('MCPだけのときは、100平方度より狭い範囲に拡大してください', { kind: 'range' }); const j = await owMcp('find_vessels_in_area', { bbox: { min_lat: s, min_lon: w, max_lat: n, max_lon: e }, kind: 'vessel', limit: 200 }, signal); for (const p of j.vessels || j.results || []) { const v = owv(p, at); v && out.push(v); } return out; }
     let err; for (const b of tiles(bbox, max)) { try { const j = await (await http(`${OW}/v1/vessels?bbox=${b}`, { signal })).json(); for (const f of j.features || []) { const p = f.properties; if (p.kind !== 'vessel' || p.source === 'aisstream') continue; const v = owv({ ...p, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }, at); v && out.push(v); } } catch (e) { if (e.name === 'AbortError') throw e; err = e; if (e.kind === 'limit') break; } }
@@ -68,6 +68,7 @@ export const mock = {
     for (const [i, d] of [[7, 0], [8, .004]]) add({ mmsi: '99900000' + i, name: 'MOCK MEET ' + 'AB'[i - 7], typeCode: 80, length: 140 }, line(24.9 + d, 124.4 + d, 80, 1.5, 12));
     for (const [i, d] of [[9, 0], [10, .008]]) add({ mmsi: '9990000' + String(i).padStart(2, '0'), name: 'MOCK PAIR ' + 'AB'[i - 9], typeCode: 70, length: 110 }, line(22.9 + d, 123.4 + d, 30, 10, 16));
     for (const m of ['999000011', '999000012']) add({ mmsi: m, imo: '9074729', name: 'MOCK TWIN', typeCode: 70, length: 190 }, line(26 + (m > '999000011' ? .9 : 0), 122.4, 45, 12, 8));
+    add({ mmsi: '999000013', name: 'MOCK CABLE', typeCode: 70, length: 130 }, Array.from({ length: 14 }, (_, i) => ({ t: now - (13 - i) * .25 * H, lat: 23.5 + Math.sin(i) * .004, lon: 123.36 + Math.cos(i) * .004, sog: .9, cog: i * 40 % 360 })));
     return V;
   },
   tracks: new Map(),
