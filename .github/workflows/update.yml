@@ -33,7 +33,7 @@ jobs:
           path: cache
           key: data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.n }}
           restore-keys: data-
-      - run: pip install --quiet pillow numpy
+      - run: pip install --quiet pillow numpy eccodes
       - run: python build.py
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

@@ -22,12 +22,21 @@ for s in R:
   lo,la=s['location']['coordinates']
   for r in s['receivers']:
     if re.match(r'^https://[\w.-]+(:\d+)?(/[\w/.-]*)?$',r['url']) and r.get('type') in('OpenWebRX','KiwiSDR','WebSDR') and (la or lo):S.append((clean(r.get('label') or s['label']) or clean(s['label']),r['url'].rstrip('/')+'/',r['type'],la,lo))
+host=lambda u:re.sub(r'^https?://','',u).split('/')[0].lower()
+try:   # OpenWebRX の一覧（rx-tx.info）も足す
+  import html
+  T,_=get('https://rx-tx.info/map-sdr-points?type%5B%5D=3',60);H={host(s[1]) for s in S}
+  for m in re.finditer(r'data-lat="([-\d.]+)" data-lng="([-\d.]+)".*?<h3>(.*?)</h3>\s*<a href="(https://[\w.-]+(?::\d+)?(?:/[\w/.-]*)?)"',T,re.S):
+    if host(m[4]) not in H and len(m[0])<2500:H.add(host(m[4]));S.append((clean(html.unescape(m[3])) or host(m[4]),m[4].rstrip('/')+'/','OpenWebRX',float(m[1]),float(m[2])))
+except Exception as e:print('rx-tx',repr(e)[:90])
 def chk(x):
   n,u,k,la,lo=x
   try:
     _,h=get(u)
-    if 'x-frame-options' in h or 'frame-ancestors' in h.get('content-security-policy',''):return
+    x=1 if 'x-frame-options' in h or 'frame-ancestors' in h.get('content-security-policy','') else 0
+    if x and not(20<la<46 and 122<lo<154):return   # 埋め込みを断る受信機は、日本のものだけ「外で開く」として残す
     o={'n':n,'u':u,'k':{'OpenWebRX':'o','KiwiSDR':'k','WebSDR':'w'}[k],'lat':round(la,2),'lon':round(lo,2),'c':CC['cc'].get(land(la,lo),[''])[0]}
+    if x:o['x']=1
     if k=='OpenWebRX':
       P=[(clean(q['name']),q['center_freq']/1e6,q['sample_rate']/2e6) for d in json.loads(get(u+'status.json')[0])['sdrs'] for q in d['profiles']]
       if not P:return

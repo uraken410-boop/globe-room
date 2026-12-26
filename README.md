@@ -17,3 +17,9 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - `site/brief.json` … 朝のまとめ。`date`、`time`、`title`、`items`（[分野, 文, [[出典名, URL], …]]）
 - `site/live.json` の `summary`・`events`・`fleet`・`numbers`・`sar` と `site/manual.json` … 艦船、周辺国の動き、尖閣、政府の発表
 
+
+## 追加した収集（2026-12-26）
+- `scripts/cams2.py` 国道カメラ（国土交通省）、国立公園カメラ（環境省）、シンガポールの道路カメラ。約20分ごと
+- `scripts/wind.py` 世界の風の予報（NOAA GFS）。`wind.json` と `wind.bin`
+- `scripts/events.py` 報道から機械が集計した出来事の場所（GDELT）。誤りを含むことがある
+- `scripts/radio.py` OpenWebRX の一覧を rx-tx.info からも読む
