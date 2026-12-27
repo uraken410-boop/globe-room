@@ -63,6 +63,11 @@ GitHub Actions が約5分おきに公開データを取り直し、画面を作�
 - PowerPoint のひな形は `scripts/report_template.pptx`（色と書体はここで変える）。Excel の式には計算ずみの値も入れてある（スマホの表示では計算されないため）。「比較」の黄色い日付を変えると、別の日と比べられる
 - 試験は `python3 scripts/test_report.py`
 
+## 自動収集の見張りと、止まりにくくする工夫
+- `.github/workflows/watchdog.yml` が1時間に1回、公開ページの収集の時刻を見る。2時間以上止まったときと、戻ったときに1回ずつ通知する（`collector/watchdog.mjs`、送り先は尖閣の通知と同じ）。GitHub の予約実行そのものが止まったときは、見張りも動かない
+- 画面とデータに関係のない変更（説明書、試験、無線、見張り）を main に入れても、動いている取り直しは止めない（`update.yml` の `paths-ignore`）
+- 外から来たリンクは http と https だけを開く（main8.js）
+
 ## アプリ化（ホーム画面への追加）
 - `app.webmanifest`、`sw.js`、`icon-*.png`。通信できるときは新しいデータ、できないときは前回の控えを出す
 - `sw.js` の控え方を変えたら、先頭の `V` の番号を上げる
