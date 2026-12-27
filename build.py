@@ -42,9 +42,9 @@ def tl():
     if ok(d):return d
 T=tl()
 if T:json.dump(T,open(O+'/timeline_events.json','w'),ensure_ascii=False)
-for d in ('cam','hist'):
+for d in ('cam','hist','report'):
   if os.path.isdir(f'{C}/{d}'):shutil.copytree(f'{C}/{d}',f'{O}/{d}',dirs_exist_ok=True)
-LB=dict(naval='艦艇の発表',auto='天気・地震・台風',sky='空と火山',globe='世界の出来事',more='鉄道・道路など',cams='カメラ',cams2='世界のカメラ',wind='風（GFS）',events='出来事',air='民間機',radio='無線局',cyber='サイバー',news='ニュース',video='動画',watch='サイト見張り',pla='台湾・尖閣の動き',gnss='GPSの乱れ',gates='海峡の通過数',senkaku='尖閣周辺',theater='北と南の海',market='市場',nuke='原子力',diff='前との差',snap='過去の控え')
+LB=dict(naval='艦艇の発表',auto='天気・地震・台風',sky='空と火山',globe='世界の出来事',more='鉄道・道路など',cams='カメラ',cams2='世界のカメラ',wind='風（GFS）',events='出来事',air='民間機',radio='無線局',cyber='サイバー',news='ニュース',video='動画',watch='サイト見張り',pla='台湾・尖閣の動き',gnss='GPSの乱れ',gates='海峡の通過数',senkaku='尖閣周辺',theater='北と南の海',market='市場',nuke='原子力',diff='前との差',snap='過去の控え',report='日報')
 ps={x['id']:x for x in (rd(C+'/pystat.json') or [])}
 # 取り直す間隔（分）。書いていないものは毎回。相手のサイトに負担をかけないため、変わるのが遅いものは間を空ける
 EVERY=dict(air=9,cams=9,video=9,events=14,more=9,theater=9)
@@ -73,7 +73,7 @@ with cf.ThreadPoolExecutor(8) as x:   # 互いに関係のないものは、同�
 shutil.rmtree(C+'/tmp-air',ignore_errors=True)
 if v:
   d=rd(O+'/live.json');d['air']=v;json.dump(d,open(O+'/live.json','w'),ensure_ascii=False)
-for s,a in (('diff','diff.json'),('snap','')):run(s,a)   # ほかの結果を使うものは最後に
+for s,a in (('diff','diff.json'),('snap',''),('report','')):run(s,a)   # ほかの結果を使うものは最後に
 json.dump(list(ps.values()),open(C+'/pystat.json','w'),ensure_ascii=False)
 # 裏の収集（collector/）。失敗しても、前に集めた分をそのまま出す
 if os.path.isdir(C+'/collect/public'):shutil.copytree(C+'/collect/public',O+'/collect',dirs_exist_ok=True)
@@ -81,7 +81,7 @@ try:
   subprocess.run(['node',R+'/collector/run.mjs','--once','--profile','public','--site',O,'--out',O,'--cache',C],timeout=300,check=True,env={**os.environ,'COLLECT_STORE':'ndjson'})
 except Exception as e:print('collector failed',repr(e)[:200])
 if os.path.isdir(O+'/collect'):shutil.rmtree(C+'/collect/public',ignore_errors=True);shutil.copytree(O+'/collect',C+'/collect/public')
-for d in ('cam','hist'):
+for d in ('cam','hist','report'):
   shutil.rmtree(f'{C}/{d}',ignore_errors=True)
   if os.path.isdir(f'{O}/{d}'):shutil.copytree(f'{O}/{d}',f'{C}/{d}')
 for f in ('live.json','world.json','more.json','cams.json','radio.json','cyber.json','news.json','video.json','watch.json','market.json','nuke.json','diff.json','cams2.json','pla.json','gnss.json','theater.json','naval.json','wind.json','wind.bin','events.json','gates.json','senkaku.json','cloud.jpg','rain.png'):
