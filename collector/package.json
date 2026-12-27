@@ -1,1 +1,1 @@
-{ "name": "globe-room-collector", "private": true, "type": "module", "engines": { "node": ">=20" }, "scripts": { "once": "node run.mjs --once", "start": "node run.mjs --watch --serve", "test": "node --test" } }
+{ "name": "globe-room-collector", "private": true, "type": "module", "engines": { "node": ">=20" }, "scripts": { "once": "node run.mjs --once", "start": "node run.mjs --watch --serve", "test": "node --test test/*.test.mjs" } }

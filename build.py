@@ -44,7 +44,7 @@ T=tl()
 if T:json.dump(T,open(O+'/timeline_events.json','w'),ensure_ascii=False)
 for d in ('cam','hist','report'):
   if os.path.isdir(f'{C}/{d}'):shutil.copytree(f'{C}/{d}',f'{O}/{d}',dirs_exist_ok=True)
-LB=dict(naval='艦艇の発表',auto='天気・地震・台風',sky='空と火山',globe='世界の出来事',more='鉄道・道路など',cams='カメラ',cams2='世界のカメラ',wind='風（GFS）',events='出来事',air='民間機',radio='無線局',cyber='サイバー',news='ニュース',video='動画',watch='サイト見張り',pla='台湾・尖閣の動き',gnss='GPSの乱れ',gates='海峡の通過数',senkaku='尖閣周辺',theater='北と南の海',market='市場',nuke='原子力',diff='前との差',snap='過去の控え',report='日報')
+LB=dict(naval='艦艇の発表',auto='天気・地震・台風',sky='空と火山',globe='世界の出来事',more='鉄道・道路など',cams='カメラ',cams2='世界のカメラ',wind='風（GFS）',events='出来事',air='民間機',radio='無線局',cyber='サイバー',news='ニュース',video='動画',watch='サイト見張り',pla='台湾・尖閣の動き',gnss='GPSの乱れ',gates='海峡の通過数',senkaku='尖閣周辺',theater='北と南の海',market='市場',nuke='原子力',diff='前との差',snap='過去の控え',report='日報',facts='事実のまとめ')
 ps={x['id']:x for x in (rd(C+'/pystat.json') or [])}
 # 取り直す間隔（分）。書いていないものは毎回。相手のサイトに負担をかけないため、変わるのが遅いものは間を空ける
 EVERY=dict(air=9,cams=9,video=9,events=14,more=9,theater=9)
@@ -81,6 +81,8 @@ try:
   subprocess.run(['node',R+'/collector/run.mjs','--once','--profile','public','--site',O,'--out',O,'--cache',C],timeout=300,check=True,env={**os.environ,'COLLECT_STORE':'ndjson'})
 except Exception as e:print('collector failed',repr(e)[:200])
 if os.path.isdir(O+'/collect'):shutil.rmtree(C+'/collect/public',ignore_errors=True);shutil.copytree(O+'/collect',C+'/collect/public')
+run('facts','facts.json')   # いまの事実を1枚にまとめる（収集の状態も使うので、収集の後）
+json.dump(list(ps.values()),open(C+'/pystat.json','w'),ensure_ascii=False)
 for d in ('cam','hist','report'):
   shutil.rmtree(f'{C}/{d}',ignore_errors=True)
   if os.path.isdir(f'{O}/{d}'):shutil.copytree(f'{O}/{d}',f'{C}/{d}')
@@ -91,6 +93,6 @@ for f in ('ais.json','notify.json'):   # 使わなくなった記録を消す
 
 # 画面が1分ごとに見る、変わったファイルの目印
 import hashlib
-S={f:hashlib.md5(open(f'{O}/{f}','rb').read()).hexdigest()[:8] for f in sorted(os.listdir(O)) if f.endswith('.json') and f!='stamp.json'}
+S={f:hashlib.md5(open(f'{O}/{f}','rb').read()).hexdigest()[:8] for f in sorted(os.listdir(O)) if f.endswith('.json') and f not in ('stamp.json','facts.json')}
 if os.path.exists(O+'/hist/index.json'):S['hist/index.json']=hashlib.md5(open(O+'/hist/index.json','rb').read()).hexdigest()[:8]
 json.dump(S,open(O+'/stamp.json','w'))

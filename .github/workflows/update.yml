@@ -4,6 +4,14 @@ on:
     - cron: '3-59/10 * * * *'
   push:
     branches: [main]
+    paths-ignore:   # 画面とデータに関係のない変更では、動いている取り直しを止めない
+      - '**.md'
+      - 'radio/**'
+      - 'collector/test/**'
+      - 'scripts/test_*.py'
+      - '.github/workflows/notify-test.yml'
+      - '.github/workflows/watchdog.yml'
+      - '.github/workflows/update-timeline.yml'
   workflow_dispatch:
 permissions:
   contents: read
