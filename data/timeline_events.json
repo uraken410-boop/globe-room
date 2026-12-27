@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-27T11:01:51+09:00",
+ "generatedAt": "2026-12-27T11:55:56+09:00",
  "events": [
   {
    "id": "evt-20261227-miyako-13dbfa6d",
@@ -68,7 +68,13 @@
    "sourceName": "八重山日報（第十一管区海上保安本部発表）",
    "sourceUrl": "https://www.yaeyama-nippo.co.jp/article/37915",
    "sourceType": "verified-news",
-   "timePrecision": "minute"
+   "timePrecision": "minute",
+   "also": [
+    {
+     "name": "八重山日報",
+     "url": "https://www.yaeyama-nippo.co.jp/article/37953"
+    }
+   ]
   },
   {
    "id": "evt-20261225-quake-214906",
