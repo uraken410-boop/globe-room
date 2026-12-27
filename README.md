@@ -12,6 +12,10 @@ GitHub Actions が約5分おきに公開データを取り直し、画面を作�
 データの提供元とライセンスは、画面の「概況」の「情報源」にあります。
 海底ケーブルとデータセンター：© OpenStreetMap contributors（ODbL）。軍の今の位置や動きは扱いません。
 
+## 直す人、調べる人へ（最初に読む所）
+- いまの状況を1枚で読む：https://uraken410-boop.github.io/globe-room/facts.txt （プログラム用は `facts.json`）。`scripts/facts.py` が約5分おきに作る。文ごとに日付、種類、出典があり、別の出どころとの突き合わせと「読めなかったもの」も載る
+- どこを直すかは `docs/MAP.md`、画面の点検は `python3 tools/check.py`
+
 ## 毎日の手入れ（Claudeの自動作業）
 
 - `site/brief.json` … 朝のまとめ。`date`、`time`、`title`、`items`（[分野, 文, [[出典名, URL], …]]）
