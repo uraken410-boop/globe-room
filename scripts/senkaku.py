@@ -5,6 +5,9 @@ p=sys.argv[1];R=os.path.dirname(os.path.abspath(__file__));Z=datetime.timezone(d
 KB='https://www.kaiho.mlit.go.jp/mission/senkaku/';YB='https://www.yaeyama-nippo.co.jp/category/%E6%94%BF%E6%B2%BB%E3%81%A8%E7%B5%8C%E6%B8%88/%E5%B0%96%E9%96%A3'
 nk=lambda s:unicodedata.normalize('NFKC',s)
 def get(u):return U.urlopen(U.Request(u,headers={'User-Agent':'globe-room/1.0 (+https://github.com/uraken410-boop/globe-room)'}),timeout=30).read()
+def upto(b):   # 表がいつの時点のものか（「12/24 現在」）
+  import io,pypdf
+  m=re.search(r'(\d{1,2})/(\d{1,2})\s*現在',nk(pypdf.PdfReader(io.BytesIO(b)).pages[0].extract_text()));return m and (int(m[1]),int(m[2]))
 def month(b):   # 1か月分のPDF → [[日,接続水域,領海],…]。PDFに書かれた月の合計と合わなければ使わない
   import io,pypdf
   L=[];pypdf.PdfReader(io.BytesIO(b)).pages[0].extract_text(visitor_text=lambda t,c,m,f,s:L.append((m[4],m[5],nk(t).strip())) if t.strip() else None)
@@ -29,7 +32,13 @@ def post(u,t,s,w):   # 記事1本 → 日付、隻数、連続日数、船番、
     e=q-datetime.timedelta(days=i)
     if e.day==d and (not mo or e.month==int(mo)):break
   else:return o
-  if re.search('確認されなかった|確認されていない',s) and not re.search('隻が航行',s):return o
+  if re.search('確認されなかった|確認されていない',s) and not re.search('隻が航行',s):   # 船がいなかった日（連続日数の途切れ）
+    z=re.search(r'(?:(\d{1,2})月)?(\d{1,2})日に?(?:は)?、?中国海警局の(?:艦船|船).{0,12}確認され(?:なかった|ていない)',s)
+    if z:
+      for i in range(8):
+        e=W.date()-datetime.timedelta(days=i)
+        if e.day==int(z[2]):o['z']=e.isoformat();break
+    return o
   n=re.search(r'(?:艦船|船|の)\s*(\d+)隻',s);k=re.search(r'(\d+)日連続(?!で、今年)',s)
   P=[x for x in re.split('。|\n',s) if not re.search('入れ替わり|水域を出た|水域から出|領海を出た',x) or re.search('相次いで侵入|が航行',x)];S=[]
   for x in P:
@@ -64,13 +73,14 @@ if __name__=='__main__':
   S=json.load(open(R+'/senkaku_hist.json'));L=json.load(open(p)) if os.path.exists(p) else {}
   if L.get('v')==1 and now-datetime.datetime.fromisoformat(L['updated'])<datetime.timedelta(minutes=9):print('senkaku fresh');sys.exit()
   old=lambda k,m:k not in L.get('ok',{}) or now-datetime.datetime.fromisoformat(L['ok'][k])>datetime.timedelta(minutes=m)
-  h={**S['h'],**L.get('h',{})};y=merge(S['y'],L.get('y',[]));ok=dict(L.get('ok',{}));er=[]
+  h={**S['h'],**L.get('h',{})};y=merge(S['y'],L.get('y',[]));ok=dict(L.get('ok',{}));er=[];asof=L.get('asof','')
   a=now.date().replace(day=1);b=(a-datetime.timedelta(days=1)).replace(day=1)
   for q in(b,a) if old('kaiho',55) else ():
     k=q.strftime('%Y-%m')
     try:
-      r=month(get(f'{KB}data_R{q.year-2018}_{q.month}.pdf'))
+      f=get(f'{KB}data_R{q.year-2018}_{q.month}.pdf');r=month(f);t=upto(f)
       if len(r)>=len(h.get(k,[])):h[k]=r
+      if t and t[0]==q.month:asof=max(asof,f'{k}-{t[1]:02}')
       ok['kaiho']=now.isoformat(timespec='seconds')
     except Exception as e:er.append(f'海上保安庁 {k}: {repr(e)[:80]}')
   try:
@@ -78,5 +88,5 @@ if __name__=='__main__':
     y=merge(y,news(get('https://www.yaeyama-nippo.co.jp/').decode('utf8','replace'),{x['u'] for x in y}));ok['yaeyama']=now.isoformat(timespec='seconds')
   except Exception as e:er.append('八重山日報: '+repr(e)[:80])
   for e in er:print(e)
-  json.dump({'v':1,'updated':now.isoformat(timespec='seconds'),'ok':ok,'src':'海上保安庁「中国海警局に所属する船舶等の動向」を加工して作成／八重山日報（第11管区海上保安本部の発表）','url':KB+'senkaku.html','h':dict(sorted(h.items())),'y':y},open(p,'w'),ensure_ascii=False,separators=(',',':'))
+  json.dump({'v':1,'updated':now.isoformat(timespec='seconds'),'ok':ok,'asof':asof,'src':'海上保安庁「中国海警局に所属する船舶等の動向」を加工して作成／八重山日報（第11管区海上保安本部の発表）','url':KB+'senkaku.html','h':dict(sorted(h.items())),'y':y},open(p,'w'),ensure_ascii=False,separators=(',',':'))
   print('senkaku',len(h),len(y));sys.exit(1 if not ok else 0)

@@ -28,7 +28,7 @@ jobs:
     steps:
       - run: date +%s > "$RUNNER_TEMP/t0"
       - uses: actions/checkout@v7
-      - uses: actions/cache@v6
+      - uses: actions/cache/restore@v6
         with:
           path: cache
           key: data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.n }}
@@ -45,6 +45,11 @@ jobs:
           NOTIFY_SLACK: ${{ secrets.NOTIFY_SLACK }}
           NOTIFY_ZAPIER: ${{ secrets.NOTIFY_ZAPIER }}
           NOTIFY_POST: ${{ secrets.NOTIFY_POST }}
+      - if: ${{ !cancelled() }}   # 公開に失敗しても控えを残す（同じ通知を二度送らないため）
+        uses: actions/cache/save@v6
+        with:
+          path: cache
+          key: data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.n }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -1,0 +1,17 @@
+name: 通知の試し送り
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node collector/notify-test.mjs
+        env:
+          NOTIFY_DISCORD: ${{ secrets.NOTIFY_DISCORD }}
+          NOTIFY_SLACK: ${{ secrets.NOTIFY_SLACK }}
+          NOTIFY_ZAPIER: ${{ secrets.NOTIFY_ZAPIER }}
+          NOTIFY_POST: ${{ secrets.NOTIFY_POST }}
