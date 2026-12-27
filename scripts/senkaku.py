@@ -1,5 +1,5 @@
 # 尖閣諸島の周辺の中国海警局の船：海上保安庁の月ごとのPDF（日ごとの隻数、公共データ利用規約 PDL1.0）と、八重山日報の記事一覧（船番と連続日数。数字と見出しとリンクだけ）
-# 1時間に1回だけ読む。海上保安庁の巡視船の位置や動きは取り込まない
+# 新聞は約10分に1回、海上保安庁の表は1時間に1回だけ読む。海上保安庁の巡視船の位置や動きは取り込まない
 import datetime,html,json,os,re,sys,time,unicodedata,urllib.request as U
 p=sys.argv[1];R=os.path.dirname(os.path.abspath(__file__));Z=datetime.timezone(datetime.timedelta(hours=9));now=datetime.datetime.now(Z)
 KB='https://www.kaiho.mlit.go.jp/mission/senkaku/';YB='https://www.yaeyama-nippo.co.jp/category/%E6%94%BF%E6%B2%BB%E3%81%A8%E7%B5%8C%E6%B8%88/%E5%B0%96%E9%96%A3'
@@ -62,10 +62,11 @@ def merge(a,b):
   M={x['u']:x for x in a};M.update({x['u']:x for x in b});cut=(now-datetime.timedelta(days=100)).isoformat();return sorted((x for x in M.values() if x['w']>cut),key=lambda x:x['w'],reverse=True)
 if __name__=='__main__':
   S=json.load(open(R+'/senkaku_hist.json'));L=json.load(open(p)) if os.path.exists(p) else {}
-  if L.get('v')==1 and now-datetime.datetime.fromisoformat(L['updated'])<datetime.timedelta(minutes=55):print('senkaku fresh');sys.exit()
+  if L.get('v')==1 and now-datetime.datetime.fromisoformat(L['updated'])<datetime.timedelta(minutes=9):print('senkaku fresh');sys.exit()
+  old=lambda k,m:k not in L.get('ok',{}) or now-datetime.datetime.fromisoformat(L['ok'][k])>datetime.timedelta(minutes=m)
   h={**S['h'],**L.get('h',{})};y=merge(S['y'],L.get('y',[]));ok=dict(L.get('ok',{}));er=[]
   a=now.date().replace(day=1);b=(a-datetime.timedelta(days=1)).replace(day=1)
-  for q in(b,a):
+  for q in(b,a) if old('kaiho',55) else ():
     k=q.strftime('%Y-%m')
     try:
       r=month(get(f'{KB}data_R{q.year-2018}_{q.month}.pdf'))
@@ -73,7 +74,8 @@ if __name__=='__main__':
       ok['kaiho']=now.isoformat(timespec='seconds')
     except Exception as e:er.append(f'海上保安庁 {k}: {repr(e)[:80]}')
   try:
-    r=posts(get(YB).decode('utf8','replace'));assert r,'記事が読めない';y=merge(y,r);y=merge(y,news(get('https://www.yaeyama-nippo.co.jp/').decode('utf8','replace'),{x['u'] for x in y}));ok['yaeyama']=now.isoformat(timespec='seconds')
+    if old('list',55):r=posts(get(YB).decode('utf8','replace'));assert r,'記事が読めない';y=merge(y,r);ok['list']=now.isoformat(timespec='seconds')
+    y=merge(y,news(get('https://www.yaeyama-nippo.co.jp/').decode('utf8','replace'),{x['u'] for x in y}));ok['yaeyama']=now.isoformat(timespec='seconds')
   except Exception as e:er.append('八重山日報: '+repr(e)[:80])
   for e in er:print(e)
   json.dump({'v':1,'updated':now.isoformat(timespec='seconds'),'ok':ok,'src':'海上保安庁「中国海警局に所属する船舶等の動向」を加工して作成／八重山日報（第11管区海上保安本部の発表）','url':KB+'senkaku.html','h':dict(sorted(h.items())),'y':y},open(p,'w'),ensure_ascii=False,separators=(',',':'))

@@ -1,4 +1,4 @@
-name: 10分おきに更新
+name: 約5分おきに更新
 on:
   schedule:
     - cron: '3-59/10 * * * *'
@@ -16,12 +16,12 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    # 予約実行は混雑で遅れるため、1回の起動で約10分おきに5回更新する
+    # 予約実行は混雑で遅れるため、1回の起動で約5分おきに10回更新する
     strategy:
       max-parallel: 1
       fail-fast: false
       matrix:
-        n: [1, 2, 3, 4, 5]
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -61,7 +61,7 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: pages-${{ matrix.n }}
-      - if: matrix.n != 5
+      - if: matrix.n != 10
         run: |
-          s=$(( 570 - $(date +%s) + $(cat "$RUNNER_TEMP/t0") ))
+          s=$(( 285 - $(date +%s) + $(cat "$RUNNER_TEMP/t0") ))
           if [ "$s" -gt 0 ]; then sleep "$s"; fi

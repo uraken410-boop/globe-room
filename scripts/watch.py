@@ -3,7 +3,7 @@ import concurrent.futures as cf,datetime,html,json,os,re,sys,unicodedata,urllib.
 from email.utils import parsedate_to_datetime as pd
 p=sys.argv[1];R=os.path.dirname(os.path.abspath(__file__));Z=datetime.timezone(datetime.timedelta(hours=9));now=datetime.datetime.now(Z);iso=now.replace(microsecond=0).isoformat();L=json.load(open(p)) if os.path.exists(p) else {}
 C=json.load(open(R+'/watch.json'))
-if L.get('list') and L.get('src')==[c[0] for c in C] and now-datetime.datetime.fromisoformat(L['updated'])<datetime.timedelta(minutes=28):print('watch fresh');sys.exit()
+if L.get('list') and L.get('src')==[c[0] for c in C] and now-datetime.datetime.fromisoformat(L['updated'])<datetime.timedelta(minutes=13):print('watch fresh');sys.exit()
 UA='globe-room/1.0 (+https://github.com/uraken410-boop/globe-room)';T=L.get('st',{});old={(x['s'],x['u']):x for x in L.get('list',[])}
 def get(u,h={}):return U.urlopen(U.Request(u,headers={'User-Agent':UA,**h}),timeout=30)
 def allow(u):
