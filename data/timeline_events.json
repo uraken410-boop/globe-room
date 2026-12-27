@@ -1,7 +1,26 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-27T15:04:33+09:00",
+ "generatedAt": "2026-12-27T22:51:48+09:00",
  "events": [
+  {
+   "id": "evt-20261227-quake-221501",
+   "timestamp": "2026-12-27T22:15:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "熊本県天草・芦北地方で地震（M2.8、最大震度3）",
+   "summary": "震源の深さ 0km。",
+   "entities": [],
+   "area": "熊本県天草・芦北地方",
+   "coords": {
+    "lat": 32.4,
+    "lon": 130.5,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
   {
    "id": "evt-20261227-miyako-13dbfa6d",
    "timestamp": "2026-12-27T03:57:25+09:00",
