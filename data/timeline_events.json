@@ -1,7 +1,26 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-27T22:51:48+09:00",
+ "generatedAt": "2026-12-28T00:41:32+09:00",
  "events": [
+  {
+   "id": "evt-20261228-quake-000330",
+   "timestamp": "2026-12-28T00:03:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 1,
+   "title": "茨城県沖で地震（M3.8、最大震度3）",
+   "summary": "震源の深さ 50km。",
+   "entities": [],
+   "area": "茨城県沖",
+   "coords": {
+    "lat": 36.4,
+    "lon": 140.7,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
   {
    "id": "evt-20261227-quake-221501",
    "timestamp": "2026-12-27T22:15:00+09:00",
