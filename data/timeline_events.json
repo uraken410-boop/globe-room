@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-27T11:55:56+09:00",
+ "generatedAt": "2026-12-27T15:04:33+09:00",
  "events": [
   {
    "id": "evt-20261227-miyako-13dbfa6d",
@@ -9,13 +9,12 @@
    "category": "china",
    "severity": 2,
    "title": "尖閣接続水域に中国船４隻 ６３日連続で確認 １隻が出域、海保が警告監視",
-   "summary": "海警2501、海警2301、海警2304、海警2308、キロ級潜水艦を確認。接続水域を航行。63日連続。",
+   "summary": "海警2501、海警2301、海警2304、海警2308を確認。接続水域を航行。63日連続。",
    "entities": [
     "海警2501",
     "海警2301",
     "海警2304",
-    "海警2308",
-    "キロ級潜水艦"
+    "海警2308"
    ],
    "area": "尖閣諸島周辺",
    "coords": {
@@ -454,6 +453,25 @@
    "sourceName": "気象庁",
    "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
    "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261217-jcg-7f95e6ff",
+   "timestamp": "2026-12-17T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "disaster",
+   "severity": 2,
+   "title": "硫黄島南岸沖の火山活動について（第2報） ～噴火の継続と浮遊物を確認～",
+   "summary": "",
+   "entities": [],
+   "area": "硫黄島南岸沖",
+   "coords": {
+    "lat": 24.74,
+    "lon": 141.29,
+    "precision": "area-center"
+   },
+   "sourceName": "海上保安庁",
+   "sourceUrl": "https://www.kaiho.mlit.go.jp/info/kouhou/post-1376.html",
+   "sourceType": "official-release"
   },
   {
    "id": "evt-20261217-mod-js-933ecaba",
