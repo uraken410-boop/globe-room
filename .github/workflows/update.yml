@@ -33,7 +33,7 @@ jobs:
           path: cache
           key: data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.n }}
           restore-keys: data-
-      - run: pip install --quiet pillow numpy eccodes h3 pypdf
+      - run: pip install --quiet pillow numpy eccodes h3 pypdf python-pptx xlsxwriter
       - run: python build.py
         env:   # 使う人だけ、リポジトリの Settings → Secrets → Actions に入れる。なければ、その項目を飛ばす
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
