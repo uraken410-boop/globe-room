@@ -250,7 +250,10 @@ def xlsx(o,s,d,m):   # 式には計算ずみの値も入れておく（スマホ
       if r[j] is not None:T.write_number(i,j,r[j],nm)
     T.write_string(i,5,r[5] or '',tx)
   K.autofilter(0,0,len(ks),4);T.autofilter(0,0,max(1,len(tk)),5);nK,nT=len(ks)+1,len(tk)+1
-  C.set_column(0,0,26);C.set_column(1,5,14);C.write(0,0,'過去との比較',ti);C.set_row(0,26);C.write(2,0,'比べる日',F(bold=1));base=min([v for v in(ks[-1] if ks else d,D(tk[-1]) if tk else d)]);C.write_datetime(2,1,X(base),ip);C.write(2,2,'← 黄色いセルの日付を変えると、表の数字が変わります',nt)
+  C.set_column(0,0,26);C.set_column(1,5,14);C.write(0,0,'過去との比較',ti);C.set_row(0,26);C.write(2,0,'比べる日',F(bold=1));base=min([v for v in(ks[-1] if ks else d,D(tk[-1]) if tk else d)]);C.write_datetime(2,1,X(base),ip);C.write(2,2,'← 黄色いセルの日付を変えると、表の数字が変わります',F(font_color='#6B7F7A'))
+  for i in range(1,14):C.set_row(i,20)
+  C.set_landscape();C.set_paper(9);C.fit_to_pages(1,1)
+  for z in(K,T,V,Q,Y):z.set_landscape();z.set_paper(9);z.fit_to_pages(1,0)
   for i,h in enumerate(['項目','この日','前の日','前の7日平均','前の30日平均','1年前']):C.write(4,i,h,hd)
   pv=lambda v,f:'－' if v is None else v
   for i,(n,u,g) in enumerate(MET):
@@ -262,11 +265,11 @@ def xlsx(o,s,d,m):   # 式には計算ずみの値も入れておく（スマホ
   C.merge_range(11,0,12,5,'－は記録がないことを表し、0とは違います。平均は、記録のある日だけで計算します。数え方の都合で、船の交代の日は隻数が多く見えます。',nt)
   if ks:
     ch=w.add_chart({'type':'column'});i0=max(2,nK-59);ch.add_series({'name':'隻数','categories':f"='尖閣_日ごと'!$A${i0}:$A${nK}",'values':f"='尖閣_日ごと'!$B${i0}:$B${nK}",'fill':{'color':'#D9A520'},'gap':25});ch.add_series({'name':'うち領海侵入','categories':f"='尖閣_日ごと'!$A${i0}:$A${nK}",'values':f"='尖閣_日ごと'!$C${i0}:$C${nK}",'fill':{'color':'#D03B3B'},'overlap':100})
-    ch.set_title({'name':'尖閣の海警の船（直近60日）','name_font':{'size':13},'overlay':False});ch.set_x_axis({'date_axis':True,'num_format':'m/d','major_unit':7,'major_unit_type':'days'});ch.set_y_axis({'major_gridlines':{'visible':1,'line':{'color':'#DDE5E2'}},'num_format':'0'});ch.set_legend({'position':'bottom'});ch.set_size({'width':760,'height':300});C.insert_chart(14,0,ch)
+    ch.set_title({'name':'尖閣の海警の船（直近60日）','name_font':{'size':13},'overlay':False});ch.set_x_axis({'date_axis':True,'num_format':'m/d','major_unit':7,'major_unit_type':'days'});ch.set_y_axis({'major_gridlines':{'visible':1,'line':{'color':'#DDE5E2'}},'num_format':'0'});ch.set_legend({'position':'bottom'});ch.set_size({'width':760,'height':300});C.insert_chart(14,0,ch,{'object_position':3})
   if tk:
     ch=w.add_chart({'type':'line'});i0=max(2,nT-29)
     for n,c,z in(('軍機','B','#E8791A'),('軍艦','D','#3B7FC4'),('公船','E','#6B7F7A')):ch.add_series({'name':n,'categories':f"='台湾_日ごと'!$A${i0}:$A${nT}",'values':f"='台湾_日ごと'!${c}${i0}:${c}${nT}",'line':{'color':z,'width':2.25}})
-    ch.set_title({'name':'台湾の周り（直近30回の発表）','name_font':{'size':13},'overlay':False});ch.set_x_axis({'date_axis':True,'num_format':'m/d','major_unit':5,'major_unit_type':'days'});ch.set_y_axis({'major_gridlines':{'visible':1,'line':{'color':'#DDE5E2'}},'num_format':'0'});ch.set_legend({'position':'bottom'});ch.set_size({'width':760,'height':300});C.insert_chart(30,0,ch)
+    ch.set_title({'name':'台湾の周り（直近30回の発表）','name_font':{'size':13},'overlay':False});ch.set_x_axis({'date_axis':True,'num_format':'m/d','major_unit':5,'major_unit_type':'days'});ch.set_y_axis({'major_gridlines':{'visible':1,'line':{'color':'#DDE5E2'}},'num_format':'0'});ch.set_legend({'position':'bottom'});ch.set_size({'width':760,'height':300});C.insert_chart(31,0,ch,{'object_position':3})
   for i,(h,u) in enumerate(zip(['年','いた日数','のべ隻数','領海侵入の日数','注'],[8,12,12,16,34])):Y.write(0,i,h,hd);Y.set_column(i,i,u)
   ys=sorted({k.year for k in ks})
   for i,y in enumerate(ys,1):
