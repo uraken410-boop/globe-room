@@ -87,6 +87,18 @@ if __name__=='__main__':
     if old('list',55):r=posts(get(YB).decode('utf8','replace'));assert r,'記事が読めない';y=merge(y,r);ok['list']=now.isoformat(timespec='seconds')
     y=merge(y,news(get('https://www.yaeyama-nippo.co.jp/').decode('utf8','replace'),{x['u'] for x in y}));ok['yaeyama']=now.isoformat(timespec='seconds')
   except Exception as e:er.append('八重山日報: '+repr(e)[:80])
+  # いつもとの比較、交代の間隔、波との関係（senkaku_stats.py）。失敗したら前の結果を残す
+  wr=dict(L.get('wr',{}));an=L.get('an')
+  try:
+    WF=json.load(open(R+'/senkaku_wave.json'))['d']
+    if old('wave',360):
+      d=json.loads(get('https://marine-api.open-meteo.com/v1/marine?latitude=25.8&longitude=123.5&daily=wave_height_max&timezone=Asia%2FTokyo&past_days=20&forecast_days=1'))['daily']
+      wr.update({k:round(v,1) for k,v in zip(d['time'],d['wave_height_max']) if v is not None and k<now.date().isoformat() and k not in WF});ok['wave']=now.isoformat(timespec='seconds')
+  except Exception as e:er.append('波: '+repr(e)[:80])
+  try:
+    import senkaku_stats
+    if asof:an=senkaku_stats.stats(h,asof,{**json.load(open(R+'/senkaku_wave.json'))['d'],**wr})
+  except Exception as e:er.append('比較: '+repr(e)[:80])
   for e in er:print(e)
-  json.dump({'v':1,'updated':now.isoformat(timespec='seconds'),'ok':ok,'asof':asof,'src':'海上保安庁「中国海警局に所属する船舶等の動向」を加工して作成／八重山日報（第11管区海上保安本部の発表）','url':KB+'senkaku.html','h':dict(sorted(h.items())),'y':y},open(p,'w'),ensure_ascii=False,separators=(',',':'))
+  json.dump({'v':1,'updated':now.isoformat(timespec='seconds'),'ok':ok,'asof':asof,'src':'海上保安庁「中国海警局に所属する船舶等の動向」を加工して作成／八重山日報（第11管区海上保安本部の発表）','url':KB+'senkaku.html','h':dict(sorted(h.items())),'y':y,'wr':wr,'an':an},open(p,'w'),ensure_ascii=False,separators=(',',':'))
   print('senkaku',len(h),len(y));sys.exit(1 if not ok else 0)
