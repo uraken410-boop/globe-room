@@ -1,0 +1,13 @@
+{
+  "//": "巡回先。ここに足すだけで増える。type: mod_press（統合幕僚監部の一覧）/ jma_quake（気象庁の地震一覧）/ jma_eqvol（気象庁の噴火・津波）/ rss / html。match に合う題名だけを使う",
+  "maxEvents": 500,
+  "maxAgeDays": 30,
+  "sources": [
+    { "id": "mod-js", "name": "防衛省 統合幕僚監部", "type": "mod_press", "url": "https://www.mod.go.jp/js/press/index.html", "sourceType": "official-release", "enabled": true },
+    { "id": "jma-quake", "name": "気象庁", "type": "jma_quake", "url": "https://www.jma.go.jp/bosai/quake/data/list.json", "sourceType": "official-data", "minIntensity": 3, "minMagnitude": 5.0, "area": { "lat": [22, 34.5], "lon": [121, 134], "minIntensity": 1, "minMagnitude": 4.0 }, "enabled": true },
+    { "id": "jma-eqvol", "name": "気象庁", "type": "jma_eqvol", "url": "https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml", "sourceType": "official-data", "enabled": true },
+    { "id": "yaeyama", "name": "八重山日報", "type": "rss", "url": "https://www.yaeyama-nippo.co.jp/feed", "sourceType": "verified-news", "match": "海警|中国船|中国艦船|尖閣|領海|接続水域|海底ケーブル", "enabled": true },
+    { "id": "miyako", "name": "宮古新報", "type": "rss", "url": "https://miyakoshinpo.com/feed/", "sourceType": "verified-news", "match": "海警|中国船|尖閣|領海|接続水域|海底ケーブル", "enabled": true },
+    { "id": "jcg", "name": "海上保安庁", "type": "html", "url": "https://www.kaiho.mlit.go.jp/info/kouhou/", "sourceType": "official-release", "match": "方針|海底火山|軽石|航行警報|噴火|変色水|領海", "enabled": true }
+  ]
+}

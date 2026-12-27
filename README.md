@@ -16,6 +16,7 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 
 - `site/brief.json` … 朝のまとめ。`date`、`time`、`title`、`items`（[分野, 文, [[出典名, URL], …]]）
 - `site/live.json` の `summary`・`events`・`fleet`・`numbers`・`sar` と `site/manual.json` … 艦船、周辺国の動き、尖閣、政府の発表
+- 上の2つは、自動作業が **`page-data` ブランチ**の `data/brief.json`、`data/ships.json`、`data/manual.json` に書く（main には書かない）。`build.py` が約10分おきに読み、新しい方を使う。`site/` の値は、読めないときの控え
 
 
 ## 追加した収集（2026-12-26）
@@ -29,6 +30,13 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - 画面に「Data: AISHub contributors」とリンクを必ず出す。非営利の利用に限る
 - 軍、官公庁、種類の分からない船、24m未満の漁船、ヨットは表示しない
 
+## 尖閣（main8.js の skp、scripts/senkaku.py → senkaku.json）
+- 地図の「尖閣」ボタンで開く。領海と接続水域の目安、海警の隻数、連続日数、領海侵入、船番ごとの登場日、波と風、ニュースを1画面に出す。商船は初めは出さない
+- 「24時間以内」を押すと、発表や記録が24時間以内のものだけを地図と画面に出す。なければ「発表はありません」と最新の発表時刻を出す。時刻のない記録は、日付が前の日までなら入れる
+- 日ごとの隻数は海上保安庁の月ごとのPDF（2012年9月から、公共データ利用規約 PDL1.0、出典と「加工して作成」を必ず出す）。読むたびに、PDFの月の合計と合うか確かめ、合わなければ使わない。過去分は `scripts/senkaku_hist.json`
+- PDFにまだない日と船番は、八重山日報の記事から数字、見出し、リンクだけを使う（1時間に1回）。本文は載せない
+- 海警の1隻ごとの位置は公表されていないので、地図には出さない。海上保安庁の巡視船の位置や動きは取り込まない
+
 ## アプリ化（ホーム画面への追加）
 - `app.webmanifest`、`sw.js`、`icon-*.png`。通信できるときは新しいデータ、できないときは前回の控えを出す
 - `sw.js` の控え方を変えたら、先頭の `V` の番号を上げる
@@ -37,6 +45,12 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - 端末が直接つなぐもの：地震と津波（P2P地震情報のWebSocket）、世界の地震（USGS、1分ごと）、暗号資産（KrakenのWebSocket）、船（Open Waters AIS、約1分ごと）
 - それ以外は約10分ごとに作り直し、画面は `stamp.json` を1分ごとに見て、変わったファイルだけ読み直す
 - `scripts/video.py`：報道各社の公式YouTubeの新着。埋め込みを許可している動画だけ。`scripts/news.py` の `jp`：日本語の見出しを分野ごとに集計
+
+## 統合タイムライン（main8.js の tl*、画面は `#tml`）
+- `timeline_events.json`（なければ手元のデータだけ）、足したファイル、動きのログ、発表の記録、船ごとの記録、GPSの日ごとの集計を同じ形にそろえて並べる。同じ出典、同じ日と題名は1つにする
+- 外からの文字は textContent だけで描き、リンクは http/https だけを開く
+- 「複合事象候補」は、別の種類の出来事が12時間以内（日付だけのものは同じ日）かつ250km以内のもの。関係があるとは書かない
+- 時刻のない発表は四角い印で、その日の昼の位置に置く
 
 ## 船の写真、SNS
 - 船の写真は、端末が Wikimedia Commons を IMO番号で探す（同じ名前の別の船を出さないため）。造った会社などは Wikidata。撮影者とライセンスを必ず出す
@@ -144,3 +158,9 @@ GitHub Actions が約10分おきに公開データを取り直し、画面を作
 - 「動きのログ」は、前回と今回のデータの差だけを並べる（localStorage の gl-lg に500件、gl-lgs に前回の控え）。架空の行は作らない。同じフォルダに `events_log.json`（{ts,cat,sev,title,metric,source,coords,url} の配列）を置くと合流する。なければ何もしない
 - 無線：`active_signals.json`（{updated, signals:[{url か stationName, freqKhz, mode, snrDb, sourceType}]}）があれば「反応あり（LIVE）」を出す。30分より古いと LIVE と書かない。読み込んだ受信ログは画面の中だけで、保存も送信もしない
 - 受信ログを作る道具は `radio/`（Windows 向け Python）。軍の帯域は取り込まない。`rf_events.json` は公開しない
+
+## タイムラインのデータ（scripts/scrape_timeline.py）
+- `.github/workflows/update-timeline.yml` が60分おきに公開情報を巡回し、変化があったときだけ `timeline-data` ブランチの `data/timeline_events.json` に記録する（main には書かない）。`build.py` がそれを画面の `timeline_events.json` にする
+- 巡回先は `scripts/timeline_sources.json`。1サイト1.5秒以上あけ、10秒で打ち切り、読めない所は飛ばす。すべて読めないときは前のまま残す
+- 記事の本文は写さない。発表に時刻がないものは `timePrecision: "day"` にして、時刻を作らない。自衛隊、海保、米軍の動きは載せず、訓練などの公表は題名だけにする
+- 手元で試す：`python scripts/scrape_timeline.py --self-test`（通信なし）、`--dry-run`（書かずに新着を表示）、何も付けなければ更新
