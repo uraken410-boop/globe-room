@@ -7,7 +7,7 @@ def data(**k):
   o=tempfile.mkdtemp();F=lambda no,s,c='DDG',n='中国':dict(nation=n,no=no,cls='級',kind='駆逐艦',code=c,name='',s=s)
   live=dict(events=[],fleet=[F('101',[dict(t='2026-12-08',route='miyako',dir=1,url=U),dict(t='2026-11-01',route='miyako',dir=-1,url=U),dict(t='2026-10-05',route='soya',dir=1,url=U)]),F('102',[dict(t='2026-12-08',route='miyako',dir=1,url=U)]),F('9',[dict(t='2026-12-08',route='senkaku',dir=1,url=U)],'海警'),F('183',[dict(t='2026-12-08',route='miyako',dir=1,url=U)],'DDH','日本')])
   sk=dict(asof='2026-12-08',url=U,h={'2026-11':[[i,4] for i in range(1,31)],'2026-12':[[i,4] for i in range(1,8)]+[[8,4,2]]},y=[dict(d='2026-12-09',n=3,s=['2501'],w='2026-12-09T20:00:00+09:00',u=U)])
-  for n,v in dict(live=live,senkaku=sk,pla=dict(tw=[[(dt.date(2026,11,1)+dt.timedelta(i)).isoformat(),i%7,0,5,1,U] for i in range(39)],jp=[],cg={}),more={},**k).items():json.dump(v,open(f'{o}/{n}.json','w'))
+  for n,v in {**dict(live=live,senkaku=sk,pla=dict(tw=[[(dt.date(2026,11,1)+dt.timedelta(i)).isoformat(),i%7,0,5,1,U] for i in range(39)],jp=[],cg={}),more={}),**k}.items():json.dump(v,open(f'{o}/{n}.json','w'))
   return o
 class T(unittest.TestCase):
   def setUp(s):s.o=data();s.d=r.Data(s.o);s.m=r.model(s.d,dt.date(2026,12,10),N)
