@@ -23,6 +23,8 @@ class T(unittest.TestCase):
     import openpyxl;from pptx import Presentation
     json.dump({'p':[]},open(s.o+'/coast.json','w'));m=r.make(s.d,dt.date(2026,12,10),s.o+'/report',N,[]);s.assertEqual(len(Presentation(s.o+'/report/2026-12-10.pptx').slides),len(m['slides']))
     w=openpyxl.load_workbook(s.o+'/report/2026-12-10.xlsx',data_only=True)['比較'];s.assertEqual(w['B3'].value.date(),dt.date(2026,12,9));s.assertEqual([w.cell(6,c).value for c in(2,3)],[3,4])
+  def test_gap(s):   # 数のない日を0と描かない
+    d=json.load(open(s.o+'/pla.json'));d['tw'][-3][1]=None;q=next(x for x in r.model(r.Data(data(pla=d)),dt.date(2026,12,10),N)['slides'] if x['title'].startswith('台湾'));s.assertIsNone(q['chart']['series'][0][1][-3]);s.assertIn('途切れ',q['note'])
   def test_empty(s):
     o=tempfile.mkdtemp();m=r.model(r.Data(o),dt.date(2026,12,10),N);s.assertTrue(m['slides'])
 unittest.main()
