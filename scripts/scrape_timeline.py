@@ -9,10 +9,11 @@ R = pathlib.Path(__file__).resolve().parent
 JST = dt.timezone(dt.timedelta(hours=9))
 UA = 'globe-room-timeline/1.0 (+https://github.com/uraken410-boop/globe-room)'
 # 地名の辞書（代表の場所）。長い名前を先に見る
-GEO = {'与那国島－西表島間': (24.42, 123.38), '与那国島と西表島の間': (24.42, 123.38), '沖縄本島－宮古島間': (25.4, 126.5), '沖縄本島と宮古島の間': (25.4, 126.5), '奄美大島－横当島間': (28.7, 129.1), '与那国島－台湾間': (24.4, 122.4), '宮古海峡': (25.4, 126.5), '大隅海峡': (30.95, 130.7), '対馬海峡': (34.4, 129.6), '津軽海峡': (41.4, 140.4), '宗谷海峡': (45.75, 141.95), '台湾海峡': (24.6, 119.4), 'バシー海峡': (21.4, 121.2), '大隅半島東方沖': (31.2, 131.4), '日向灘': (32.0, 132.0), '奄美大島近海': (28.6, 129.6), '沖縄本島近海': (26.4, 128.0), '宮古島近海': (24.9, 125.4), '石垣島近海': (24.3, 124.2), '西表島付近': (24.3, 123.8), '与那国島近海': (24.4, 122.9), '魚釣島': (25.74, 123.47), '南小島': (25.72, 123.55), '久場島': (25.93, 123.68), '大正島': (25.93, 124.56), '尖閣': (25.75, 123.5), '与那国島': (24.455, 122.99), '西表島': (24.33, 123.8), '石垣島': (24.43, 124.2), '宮古島': (24.8, 125.3), '沖縄本島': (26.5, 127.95), '久米島': (26.35, 126.78), '奄美大島': (28.3, 129.4), '種子島': (30.6, 130.98), '屋久島': (30.34, 130.5), '硫黄島沖': (24.78, 141.32), '硫黄島': (24.78, 141.32), '西之島': (27.25, 140.87), '福徳岡ノ場': (24.28, 141.48), '南方諸島': (27, 141), '桜島': (31.593, 130.657), '諏訪之瀬島': (29.64, 129.71), '口永良部島': (30.44, 130.22), '薩摩硫黄島': (30.793, 130.305), '南シナ海': (16, 114.5), '東シナ海': (29, 125.5), '日本海': (39, 134.5)}
+GEO = {'与那国島－西表島間': (24.42, 123.38), '与那国島と西表島の間': (24.42, 123.38), '沖縄本島－宮古島間': (25.4, 126.5), '沖縄本島と宮古島の間': (25.4, 126.5), '奄美大島－横当島間': (28.7, 129.1), '与那国島－台湾間': (24.4, 122.4), '宮古海峡': (25.4, 126.5), '大隅海峡': (30.95, 130.7), '対馬海峡': (34.4, 129.6), '津軽海峡': (41.4, 140.4), '宗谷海峡': (45.75, 141.95), '台湾海峡': (24.6, 119.4), 'バシー海峡': (21.4, 121.2), '大隅半島東方沖': (31.2, 131.4), '日向灘': (32.0, 132.0), '奄美大島近海': (28.6, 129.6), '沖縄本島近海': (26.4, 128.0), '宮古島近海': (24.9, 125.4), '石垣島近海': (24.3, 124.2), '西表島付近': (24.3, 123.8), '与那国島近海': (24.4, 122.9), '魚釣島': (25.74, 123.47), '南小島': (25.72, 123.55), '久場島': (25.93, 123.68), '大正島': (25.93, 124.56), '尖閣': (25.75, 123.5), '与那国島': (24.455, 122.99), '西表島': (24.33, 123.8), '石垣島': (24.43, 124.2), '宮古島': (24.8, 125.3), '沖縄本島': (26.5, 127.95), '久米島': (26.35, 126.78), '奄美大島': (28.3, 129.4), '種子島': (30.6, 130.98), '屋久島': (30.34, 130.5), 'トカラ列島': (29.5, 129.7), '硫黄島南岸沖': (24.74, 141.29), '硫黄島沖': (24.78, 141.32), '硫黄島': (24.78, 141.32), '西之島': (27.25, 140.87), '福徳岡ノ場': (24.28, 141.48), '南方諸島': (27, 141), '桜島': (31.593, 130.657), '諏訪之瀬島': (29.64, 129.71), '口永良部島': (30.44, 130.22), '薩摩硫黄島': (30.793, 130.305), '南シナ海': (16, 114.5), '東シナ海': (29, 125.5), '日本海': (39, 134.5)}
 # 主な艦級の読み。発表は片仮名なので、そのまま拾って正式な書き方をそろえる
 CLASS = {'レンハイ': 'レンハイ級駆逐艦', 'ルーヤンⅢ': 'ルーヤンⅢ級駆逐艦', 'ルーヤンⅡ': 'ルーヤンⅡ級駆逐艦', 'ジャンカイⅡ': 'ジャンカイⅡ級フリゲート', 'ジャンカイⅢ': 'ジャンカイⅢ級フリゲート', 'フユ': 'フユ級高速戦闘支援艦', 'フチ': 'フチ級補給艦', 'ドンディアオ': 'ドンディアオ級情報収集艦', 'ユージャオ': 'ユージャオ級揚陸艦', 'ユーシェン': 'ユーシェン級強襲揚陸艦', 'ウダロイⅢ': 'ウダロイⅢ級駆逐艦', 'ウダロイⅠ': 'ウダロイⅠ級駆逐艦', 'ステレグシチー': 'ステレグシチー級フリゲート', 'スラバ': 'スラバ級巡洋艦', 'ヴィシニャ': 'ヴィシニャ級情報収集艦', 'キロ': 'キロ級潜水艦', 'アリゲーター': 'アリゲーター級揚陸艦', 'バクラザン': 'バクラザン級救難曳船', 'ネデリン': 'ネデリン級観測支援艦', 'グリシャ': 'グリシャ級フリゲート'}
 CARRIER = ('遼寧', '山東', '福建')
+WRONG = {'evt-20261227-miyako-13dbfa6d'}   # 「約○キロ」をキロ級潜水艦と読み違えて書いた行（2026-12-27に修正）
 AIR = re.compile(r'(?<![A-Za-z0-9])(?:Y-\d{1,2}|J-\d{1,2}|H-\d{1,2}|KJ-\d+|Su-\d+|Tu-\d+|IL-\d+|A-50|BZK-\d+|TB-\d+|WZ-\d+|GJ-\d+|MiG-\d+|Z-\d+)(?![0-9])', re.I)
 NFK = lambda s: __import__('unicodedata').normalize('NFKC', s)
 _last = {}
@@ -51,11 +52,16 @@ def geocode(t):
     return '', None
 
 
-def entities(t):
+def cls(n, k, strict):
+    """艦級の名前。記事では「○○級」「○○型」と書いてあるものだけを拾う（「約50キロ」の距離をキロ級と読み違えないため）"""
+    k = re.escape(NFK(k)); return re.search(k + '[I0-9]*(?:級|型)' if strict else r'(?<![0-9.約数])' + k, n)
+
+
+def entities(t, strict=False):
     n = NFK(t); o = ['海警' + m for m in re.findall(r'海警\s*[「『]?\s*(\d{4,5})', n)]
     o += [m[0].upper() + m[1:] if m[:2].lower() in ('su', 'tu', 'il', 'mi') else m.upper() for m in AIR.findall(n)]
     o += [f'空母「{c}」' for c in CARRIER if c in t]
-    o += [v for k, v in CLASS.items() if NFK(k) in n]
+    o += [v for k, v in CLASS.items() if cls(n, k, strict)]
     if 'ルーヤンIII級駆逐艦' in ''.join(map(NFK, o)):
         o = [x for x in o if NFK(x) != 'ルーヤンII級駆逐艦']
     if re.search('推定中国無人機|UAV', t):
@@ -128,7 +134,7 @@ def jma_eqvol(src, raw):
 
 
 def news_event(src, title, body, url, when):
-    t = NFK(title + '。' + body); a, g = geocode(title + body); e = [x for x in entities(title + '。' + body)]; ccg = bool(re.search('海警|中国', t))
+    t = NFK(title + '。' + body); a, g = geocode(title + body); e = entities(title + '。' + body, True); ccg = bool(re.search('海警|中国', t))
     # 海保や自衛隊の船の名前や位置は拾わない。中国側の船と、起きたことだけを短く書く
     act = [n for n, r in (('領海に侵入', r'領海(?:に|へ)(?:侵入|入っ)'), ('接続水域を航行', '接続水域'), ('領海の外へ出た', '領海を出|領海から出'), ('漁船に近づいた', '漁船に(?:近づ|接近)')) if re.search(r, re.sub('領海(?:に|へ)(?:侵入|入ら)し?ない', '', t))][:2]; days = re.search(r'(\d+)日(?:間)?連続', t); m = re.search(r'(\d+)隻', NFK(title)); area = '尖閣諸島周辺' if '尖閣' in title + body else a
     s = ('、'.join(e) + ('など' if m and int(m[1]) > len(e) else '') + 'を確認。' if e else '') + ('、'.join(act) + '。' if act else '') + (f'{days[1]}日連続。' if days else '')
@@ -155,7 +161,7 @@ def page(src, raw):
         t = text(m[2]); u = up.urljoin(src['url'], m[1])
         if len(t) < 8 or not re.search(src['match'], t) or not u.startswith('https://') or up.urlsplit(u).netloc != up.urlsplit(src['url']).netloc:
             continue
-        near = NFK(text(s[max(0, m.start() - 160):m.start()])[-40:] + ' ' + t); d = re.findall(r'(20\d\d)[年/.\-](\d{1,2})[月/.\-](\d{1,2})', near) or [(str(2018 + int(a)), b, c) for a, b, c in re.findall(r'令和(\d+)年(\d{1,2})月(\d{1,2})', near)]
+        near = NFK(text(re.split('</a>', s[max(0, m.start() - 160):m.start()], flags=re.I)[-1])[-40:] + ' ' + t); d = re.findall(r'(20\d\d)[年/.\-](\d{1,2})[月/.\-](\d{1,2})', near) or [(str(2018 + int(a)), b, c) for a, b, c in re.findall(r'令和(\d+)年(\d{1,2})月(\d{1,2})', near)] or [('20' + a, b, c) for a, b, c in re.findall(r'(?<![\d/])(\d\d)/(\d{1,2})/(\d{1,2})(?![\d/])', near)]
         if not d:
             continue   # 日付が分からないものは載せない
         try:
@@ -200,6 +206,20 @@ def merge(old, new, cap=500):
     n = len(add) + more; A = add + L; A.sort(key=lambda e: dt.datetime.fromisoformat(e['timestamp']), reverse=True); return A[:cap], A[cap:], n
 
 
+def repair(L):
+    """前に読み違えて書いた艦級の名前を、記事から作った行からだけ外す。直した件数を返す"""
+    n = 0; V = set(CLASS.values())
+    for e in L:
+        if e.get('sourceType') != 'verified-news':
+            continue
+        t = NFK(e['title']); bad = [x for x in e.get('entities', []) if x in V and not cls(t, next(k for k, v in CLASS.items() if v == x), True)]
+        if bad and e['id'] in WRONG:
+            e['entities'] = [x for x in e['entities'] if x not in bad]; n += 1
+            for b in bad:
+                e['summary'] = e['summary'].replace('、' + b, '').replace(b + '、', '').replace(b + 'を確認。', '')
+    return n
+
+
 def write(p, o):
     p.parent.mkdir(parents=True, exist_ok=True); fd, t = tempfile.mkstemp(dir=p.parent, suffix='.tmp')
     with os.fdopen(fd, 'w', encoding='utf-8') as f:
@@ -213,6 +233,9 @@ def self_test():
     assert len(m) == 2 and m[0]['entities'] == ['空母「遼寧」'] and m[0]['severity'] == 3 and m[0]['coords']['lat'] == 25.4 and m[0]['timePrecision'] == 'day' and m[1]['coords'] is None
     q = jma_quake(S, json.dumps([dict(eid='20261226105400', at='2026-12-26T10:54:00+09:00', anm='大隅半島東方沖', cod='+31.3+131.6-20000/', mag='4.2', maxi='2'), dict(eid='20261226164428', at='2026-12-26T16:44:00+09:00', anm='新潟県下越地方', cod='+37.8+139.3-10000/', mag='2.3', maxi='1')]).encode()); assert len(q) == 1 and q[0]['coords']['lon'] == 131.6
     w = dt.datetime(2026, 12, 26, 20, 21, tzinfo=JST); n = news_event(S, '尖閣周辺に中国船３隻　63日連続航行', '接続水域で「海警２５０１」「海警２３０４」が航行。海保の巡視船が領海に侵入しないよう警告。', 'https://a.jp/article/1', w); assert n['entities'] == ['海警2501', '海警2304'] and '領海に侵入' not in n['summary'] and '63日連続' in n['summary'] and '巡視船' not in n['summary'] and n['severity'] == 2
+    k1 = news_event(S, '尖閣周辺に中国船４隻', '「海警２５０１」が魚釣島の北約５０キロ、「海警２３０１」が数キロの海域を航行。時速２０キロ。', 'https://a.jp/article/2', w); assert k1['entities'] == ['海警2501', '海警2301'] and 'キロ級' not in k1['summary']
+    assert 'キロ級潜水艦' in news_event(S, 'ロシアのキロ級潜水艦', '対馬海峡', 'https://a.jp/article/3', w)['entities'] and 'キロ級潜水艦' in entities('ロシア海軍艦艇（キロ、バクラザン／宗谷海峡西進）')
+    g = page(dict(S, url='https://x.jp/k/', match='火山'), '<h3>26/12/17&nbsp;\n<a href="post-1.html">硫黄島南岸沖の火山活動について（第2報）</a></h3><p>発表日</p><h3><a href="post-2.html">日付のない火山のお知らせ</a></h3>'.encode()); assert len(g) == 1 and g[0]['timestamp'][:10] == '2026-12-17' and g[0]['area'] == '硫黄島南岸沖' and g[0]['category'] == 'disaster'
     n2 = dict(n, id='z', sourceName='別の社', sourceUrl='https://b.jp/99999/', title='別の題')
     L, _, k = merge([], [n, n2, dict(n)])
     assert len(L) == 1 and L[0]['also'][0]['url'] == 'https://b.jp/99999/'
@@ -227,7 +250,7 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument('--config', default=str(R / 'timeline_sources.json')); a.add_argument('--out', default=str(R.parent / 'data/timeline_events.json')); a.add_argument('--dry-run', action='store_true'); a.add_argument('--self-test', action='store_true'); a = a.parse_args()
     if a.self_test:
         return self_test()
-    C = json.loads(pathlib.Path(a.config).read_text('utf-8')); out = pathlib.Path(a.out); D = json.loads(out.read_text('utf-8')) if out.exists() else {}; old = D.get('events', []); new, ok = [], 0; now = dt.datetime.now(JST)
+    C = json.loads(pathlib.Path(a.config).read_text('utf-8')); out = pathlib.Path(a.out); D = json.loads(out.read_text('utf-8')) if out.exists() else {}; old = D.get('events', []); fixed = repair(old); new, ok = [], 0; now = dt.datetime.now(JST)
     for s in C['sources']:
         if not s.get('enabled', True):
             continue
@@ -237,10 +260,10 @@ def main():
             log(f"{s['name']}（{s['id']}）：読めないので飛ばす {type(x).__name__} {str(x)[:100]}")
     if not ok:
         log('すべて読めなかったので、前のまま残す'); sys.exit(1)
-    L, trimmed, n = merge(old, new, C['maxEvents']); log(f'新着 {n}件、合計 {len(L)}件')
+    L, trimmed, n = merge(old, new, C['maxEvents']); log(f'新着 {n}件、合計 {len(L)}件' + (f'、前の誤りを直した {fixed}件' if fixed else ''))
     if a.dry_run:
         k = {e['id'] for e in old}; [print(e['timestamp'][:16], e['category'], e['title'], e['area'], e['entities']) for e in L if e['id'] not in k]; return
-    if n:
+    if n or fixed:
         write(out, dict(schemaVersion='1.0', generatedAt=now.isoformat(timespec='seconds'), events=L))
         if trimmed:
             p = out.with_name('timeline_archive.json'); z = json.loads(p.read_text('utf-8')) if p.exists() else dict(events=[]); write(p, dict(schemaVersion='1.0', events=(trimmed + z['events'])[:5000]))
