@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-28T00:41:32+09:00",
+ "generatedAt": "2026-12-28T19:10:05+09:00",
  "events": [
   {
    "id": "evt-20261228-quake-000330",
@@ -20,6 +20,68 @@
    "sourceName": "気象庁",
    "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
    "sourceType": "official-data"
+  },
+  {
+   "id": "evt-20261228-mod-js-e1169755",
+   "timestamp": "2026-12-28T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "推定中国機（推定中国無人機）",
+   "summary": "統合幕僚監部が中国の機体の動きを公表。推定中国無人機。",
+   "entities": [
+    "推定中国無人機"
+   ],
+   "area": "",
+   "coords": null,
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261228_03.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261228-mod-js-2cb05d0e",
+   "timestamp": "2026-12-28T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "china",
+   "severity": 2,
+   "title": "中国海軍艦艇等（レンハイ、ルーヤンⅢ、ジャンカイⅡ、海警船／沖縄本島－宮古島間北西進）",
+   "summary": "統合幕僚監部が中国の艦艇の動きを公表。レンハイ級駆逐艦、ルーヤンⅢ級駆逐艦、ジャンカイⅡ級フリゲート。沖縄本島－宮古島間北西進。",
+   "entities": [
+    "レンハイ級駆逐艦",
+    "ルーヤンⅢ級駆逐艦",
+    "ジャンカイⅡ級フリゲート"
+   ],
+   "area": "沖縄本島－宮古島間",
+   "coords": {
+    "lat": 25.4,
+    "lon": 126.5,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf",
+   "sourceType": "official-release"
+  },
+  {
+   "id": "evt-20261228-mod-js-e54cb334",
+   "timestamp": "2026-12-28T00:00:00+09:00",
+   "timePrecision": "day",
+   "category": "security",
+   "severity": 2,
+   "title": "ロシア海軍艦艇（ウダロイⅢ、ウダロイⅠ、ドゥブナ／対馬海峡北東進）",
+   "summary": "統合幕僚監部がロシアの艦艇の動きを公表。ウダロイⅢ級駆逐艦、ウダロイⅠ級駆逐艦。対馬海峡北東進。",
+   "entities": [
+    "ウダロイⅢ級駆逐艦",
+    "ウダロイⅠ級駆逐艦"
+   ],
+   "area": "対馬海峡",
+   "coords": {
+    "lat": 34.4,
+    "lon": 129.6,
+    "precision": "area-center"
+   },
+   "sourceName": "防衛省 統合幕僚監部",
+   "sourceUrl": "https://www.mod.go.jp/js/pdf/2026/p20261228_01.pdf",
+   "sourceType": "official-release"
   },
   {
    "id": "evt-20261227-quake-221501",
