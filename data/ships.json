@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-28T16:27:35+09:00",
- "summary": "台湾国防部の発表では、28日朝までの1日に台湾周辺で確認された中国軍機は0機、軍艦は6隻、公船は0隻でした。米国務省は27日、中国が23〜26日に台湾の東の海域で行った取り締まりに反対すると表明しました。尖閣諸島の周りでは、中国海警局の船が27日も4隻確認され、64日連続となりました。",
+ "updated": "2026-12-28T19:07:40+09:00",
+ "summary": "統合幕僚監部は28日、推定中国無人機1機が与那国島と台湾の間を通過し、中国の駆逐艦など4隻が沖縄本島と宮古島の間を北西へ進んだと発表しました。ロシアの駆逐艦など3隻は、25日から26日にかけて対馬海峡を北東へ進みました。尖閣諸島の周りでは、中国海警局の船が27日も4隻確認され、64日連続となりました。",
  "events": [
+  {
+   "date": "2026-12-28",
+   "who": "中国",
+   "kind": "air",
+   "text": "推定中国無人機1機が東シナ海から飛来し、与那国島と台湾の間を通って太平洋へ",
+   "route": "taiwan_gap",
+   "dir": 1,
+   "src": "統合幕僚監部",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_03.pdf"
+  },
+  {
+   "date": "2026-12-28",
+   "who": "中国",
+   "kind": "ship",
+   "text": "駆逐艦2隻、フリゲート1隻、海警船「2303」が沖縄本島と宮古島の間を北西へ",
+   "route": "miyako",
+   "dir": -1,
+   "src": "統合幕僚監部",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+  },
+  {
+   "date": "2026-12-28",
+   "who": "ロシア",
+   "kind": "ship",
+   "text": "駆逐艦2隻と補給艦が25〜26日に対馬海峡を北東へ",
+   "route": "tsushima",
+   "dir": 1,
+   "src": "統合幕僚監部",
+   "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_01.pdf"
+  },
   {
    "date": "2026-12-26",
    "who": "中国",
@@ -111,39 +141,115 @@
    "dir": 1,
    "src": "防衛省",
    "url": "https://www.mod.go.jp/j/press/news/2026/12/10d.html"
-  },
-  {
-   "date": "2026-12-09",
-   "who": "北朝鮮",
-   "kind": "missile",
-   "text": "内陸部から弾道ミサイル少なくとも2発。日本海に落下と推定、EEZへの飛来は確認されず",
-   "route": "nk_inland",
-   "dir": 1,
-   "src": "防衛省",
-   "url": "https://www.mod.go.jp/j/press/news/2026/12/09e.html"
-  },
-  {
-   "date": "2026-12-02",
-   "who": "中国",
-   "kind": "ship",
-   "text": "駆逐艦など3隻が対馬海峡を南西へ",
-   "route": "tsushima",
-   "dir": -1,
-   "src": "統合幕僚監部",
-   "url": "https://www.mod.go.jp/js/pdf/2026/p20261202_01.pdf"
-  },
-  {
-   "date": "2026-11-11",
-   "who": "ロシア",
-   "kind": "ship",
-   "text": "潜水艦など3隻が宗谷海峡を西へ",
-   "route": "soya",
-   "dir": -1,
-   "src": "統合幕僚監部",
-   "url": "https://www.mod.go.jp/js/pdf/2026/p20261111_02.pdf"
   }
  ],
  "fleet": [
+  {
+   "nation": "中国",
+   "no": "109",
+   "cls": "レンハイ級",
+   "kind": "ミサイル駆逐艦",
+   "code": "DDG",
+   "name": "",
+   "s": [
+    {
+     "t": "2026-10-27",
+     "route": "osumi",
+     "dir": 1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    },
+    {
+     "t": "2026-12-28T09:00",
+     "ref": "宮古島",
+     "brg": "北東",
+     "km": 120,
+     "to": "北西",
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    },
+    {
+     "t": "2026-12-28",
+     "route": "miyako",
+     "dir": -1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    }
+   ]
+  },
+  {
+   "nation": "中国",
+   "no": "133",
+   "cls": "ルーヤンⅢ級",
+   "kind": "ミサイル駆逐艦",
+   "code": "DDG",
+   "name": "",
+   "s": [
+    {
+     "t": "2026-10-27",
+     "route": "osumi",
+     "dir": 1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    },
+    {
+     "t": "2026-12-28T10:00",
+     "ref": "宮古島",
+     "brg": "東",
+     "km": 180,
+     "to": "北西",
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    },
+    {
+     "t": "2026-12-28",
+     "route": "miyako",
+     "dir": -1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    }
+   ]
+  },
+  {
+   "nation": "中国",
+   "no": "530",
+   "cls": "ジャンカイⅡ級",
+   "kind": "フリゲート",
+   "code": "FFG",
+   "name": "",
+   "s": [
+    {
+     "t": "2026-10-27",
+     "route": "osumi",
+     "dir": 1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    },
+    {
+     "t": "2026-12-28T10:00",
+     "ref": "宮古島",
+     "brg": "東",
+     "km": 180,
+     "to": "北西",
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    },
+    {
+     "t": "2026-12-28",
+     "route": "miyako",
+     "dir": -1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_02.pdf"
+    }
+   ]
+  },
+  {
+   "nation": "ロシア",
+   "no": "",
+   "cls": "ドゥブナ級",
+   "kind": "補給艦",
+   "code": "AOR",
+   "name": "",
+   "s": [
+    {
+     "t": "2026-12-26",
+     "route": "tsushima",
+     "dir": 1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_01.pdf"
+    }
+   ]
+  },
   {
    "nation": "中国",
    "no": "16",
@@ -641,6 +747,12 @@
      "route": "yonaguni_iriomote",
      "dir": 1,
      "url": "https://www.mod.go.jp/js/pdf/2026/p20261223_01.pdf"
+    },
+    {
+     "t": "2026-12-26",
+     "route": "tsushima",
+     "dir": 1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_01.pdf"
     }
    ]
   },
@@ -665,6 +777,12 @@
      "route": "yonaguni_iriomote",
      "dir": 1,
      "url": "https://www.mod.go.jp/js/pdf/2026/p20261223_01.pdf"
+    },
+    {
+     "t": "2026-12-26",
+     "route": "tsushima",
+     "dir": 1,
+     "url": "https://www.mod.go.jp/js/pdf/2026/p20261228_01.pdf"
     }
    ]
   },
