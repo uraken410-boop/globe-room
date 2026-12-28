@@ -1,7 +1,31 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-29T01:58:23+09:00",
+ "generatedAt": "2026-12-29T04:53:30+09:00",
  "events": [
+  {
+   "id": "evt-20261229-miyako-455e813f",
+   "timestamp": "2026-12-29T04:03:06+09:00",
+   "timePrecision": "minute",
+   "category": "china",
+   "severity": 2,
+   "title": "尖閣接続水域に中国船４隻 ６５日連続 海保巡視船が警告監視",
+   "summary": "海警2301、海警2304、海警2501、海警2308を確認。接続水域を航行。65日連続。",
+   "entities": [
+    "海警2301",
+    "海警2304",
+    "海警2501",
+    "海警2308"
+   ],
+   "area": "尖閣諸島周辺",
+   "coords": {
+    "lat": 25.75,
+    "lon": 123.5,
+    "precision": "area-center"
+   },
+   "sourceName": "宮古新報",
+   "sourceUrl": "https://miyakoshinpo.com/88005/",
+   "sourceType": "verified-news"
+  },
   {
    "id": "evt-20261228-yaeyama-3aa285d1",
    "timestamp": "2026-12-28T21:50:32+09:00",
