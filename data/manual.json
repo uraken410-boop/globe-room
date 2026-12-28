@@ -1,13 +1,9 @@
 {
  "senkaku": {
-  "asof": "2026-12-26",
-  "days": 63,
-  "count": 3,
-  "ships": [
-   "海警2501",
-   "海警2304",
-   "海警2308"
-  ],
+  "asof": "2026-12-27",
+  "days": 64,
+  "count": 4,
+  "ships": [],
   "terr": {
    "date": "2026-12-08",
    "days": 24,
@@ -104,13 +100,25 @@
     "2026-12-26",
     3,
     63
+   ],
+   [
+    "2026-12-27",
+    4,
+    64
    ]
   ],
-  "src": "八重山日報（第11管区海上保安本部の発表）",
-  "url": "https://www.yaeyama-nippo.co.jp/article/37915",
+  "src": "海上保安庁の公表",
+  "url": "https://www.kaiho.mlit.go.jp/mission/senkaku/data_R8_12.pdf",
   "coast": "https://www.kaiho.mlit.go.jp/mission/senkaku/senkaku.html"
  },
  "gov": [
+  {
+   "date": "2026-12-28",
+   "who": "米国",
+   "text": "国務省の報道官が、台湾の東の海域での中国の取り締まりに反対すると表明。意図的な威圧で地域の安定を損なうと主張し、台湾への圧力をやめるよう中国に要求",
+   "src": "中央社の記事",
+   "url": "https://cna.com.tw/news/aipl/202612280023.aspx"
+  },
   {
    "date": "2026-12-27",
    "who": "台湾",
@@ -138,14 +146,7 @@
    "text": "先島5市町村の住民を九州へ避難させる初の実動訓練を、来年1月22日と23日に行うと発表。与那国町も対象",
    "src": "時事通信の記事",
    "url": "https://nippon.com/ja/articles/-/59481"
-  },
-  {
-   "date": "2026-12-21",
-   "who": "中国",
-   "text": "外務省が、日本の新しい安保3文書と過去最大の防衛予算案を「再軍備」と批判",
-   "src": "中国外務省の会見記録",
-   "url": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202612/t20261221_12083587.htm"
   }
  ],
- "updated": "2026-12-28T10:25:58+09:00"
+ "updated": "2026-12-28T13:26:50+09:00"
 }
