@@ -1,7 +1,29 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-28T19:10:05+09:00",
+ "generatedAt": "2026-12-29T01:58:23+09:00",
  "events": [
+  {
+   "id": "evt-20261228-yaeyama-3aa285d1",
+   "timestamp": "2026-12-28T21:50:32+09:00",
+   "timePrecision": "minute",
+   "category": "china",
+   "severity": 2,
+   "title": "尖閣周辺に中国船４隻 65日連続航行",
+   "summary": "海警2501、海警2308などを確認。接続水域を航行。65日連続。",
+   "entities": [
+    "海警2501",
+    "海警2308"
+   ],
+   "area": "尖閣諸島周辺",
+   "coords": {
+    "lat": 25.75,
+    "lon": 123.5,
+    "precision": "area-center"
+   },
+   "sourceName": "八重山日報",
+   "sourceUrl": "https://www.yaeyama-nippo.co.jp/article/37965",
+   "sourceType": "verified-news"
+  },
   {
    "id": "evt-20261228-quake-000330",
    "timestamp": "2026-12-28T00:03:00+09:00",
