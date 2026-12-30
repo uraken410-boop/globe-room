@@ -1,7 +1,26 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-30T06:49:38+09:00",
+ "generatedAt": "2026-12-30T11:57:25+09:00",
  "events": [
+  {
+   "id": "evt-20261230-quake-111411",
+   "timestamp": "2026-12-30T11:14:00+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 2,
+   "title": "青森県津軽北部で地震（M4.9、最大震度4）",
+   "summary": "震源の深さ 10km。",
+   "entities": [],
+   "area": "青森県津軽北部",
+   "coords": {
+    "lat": 40.7,
+    "lon": 140.8,
+    "precision": "epicenter"
+   },
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+   "sourceType": "official-data"
+  },
   {
    "id": "evt-20261229-miyako-455e813f",
    "timestamp": "2026-12-29T04:03:06+09:00",
