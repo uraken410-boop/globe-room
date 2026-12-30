@@ -1,7 +1,22 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-30T16:15:16+09:00",
+ "generatedAt": "2026-12-31T05:51:10+09:00",
  "events": [
+  {
+   "id": "evt-20261231-jma-eqvol-e7882615",
+   "timestamp": "2026-12-31T05:40:53+09:00",
+   "timePrecision": "minute",
+   "category": "disaster",
+   "severity": 2,
+   "title": "噴火警報・予報　【火山名 草津白根山（本白根山） 噴火警報（火口周辺）】＜草津白根山（本白根山）に火口周辺警報（噴火警戒レベル２、火口周",
+   "summary": "",
+   "entities": [],
+   "area": "",
+   "coords": null,
+   "sourceName": "気象庁",
+   "sourceUrl": "https://www.data.jma.go.jp/developer/xml/data/20261230204053_0_VFVO50_010000.xml",
+   "sourceType": "official-data"
+  },
   {
    "id": "evt-20261230-quake-153818",
    "timestamp": "2026-12-30T15:38:00+09:00",
