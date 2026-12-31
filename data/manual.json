@@ -1,9 +1,14 @@
 {
  "senkaku": {
-  "asof": "2026-12-30",
-  "days": 67,
+  "asof": "2026-12-31",
+  "days": 68,
   "count": 4,
-  "ships": [],
+  "ships": [
+   "海警2501",
+   "海警2308",
+   "海警2301",
+   "海警2304"
+  ],
   "terr": {
    "date": "2026-12-08",
    "days": 24,
@@ -120,10 +125,15 @@
     "2026-12-30",
     4,
     67
+   ],
+   [
+    "2026-12-31",
+    4,
+    68
    ]
   ],
-  "src": "共同通信（琉球新報）",
-  "url": "https://ryukyushimpo.jp/kyodo/entry-5676323.html",
+  "src": "沖縄八重山日報",
+  "url": "https://www.yaeyama-nippo.co.jp/article/38199",
   "coast": "https://www.kaiho.mlit.go.jp/mission/senkaku/senkaku.html"
  },
  "gov": [
@@ -163,5 +173,5 @@
    "url": "https://rfa.org/mandarin/zhengzhi/waijiao/2026/12/29/lai-trump-china-policy"
   }
  ],
- "updated": "2026-12-31T13:25:59+09:00"
+ "updated": "2026-12-31T16:10:15+09:00"
 }
