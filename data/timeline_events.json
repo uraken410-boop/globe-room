@@ -1,7 +1,26 @@
 {
  "schemaVersion": "1.0",
- "generatedAt": "2026-12-31T05:51:10+09:00",
+ "generatedAt": "2026-12-31T17:55:59+09:00",
  "events": [
+  {
+   "id": "evt-20261231-yaeyama-35879067",
+   "timestamp": "2026-12-31T13:30:40+09:00",
+   "timePrecision": "minute",
+   "category": "china",
+   "severity": 2,
+   "title": "中国海警船 年間３５８日、最多更新 尖閣周辺",
+   "summary": "接続水域を航行。68日連続。",
+   "entities": [],
+   "area": "尖閣諸島周辺",
+   "coords": {
+    "lat": 25.75,
+    "lon": 123.5,
+    "precision": "area-center"
+   },
+   "sourceName": "八重山日報",
+   "sourceUrl": "https://www.yaeyama-nippo.co.jp/article/38199",
+   "sourceType": "verified-news"
+  },
   {
    "id": "evt-20261231-jma-eqvol-e7882615",
    "timestamp": "2026-12-31T05:40:53+09:00",
