@@ -1,13 +1,13 @@
 {
  "senkaku": {
-  "asof": "2026-12-31",
-  "days": 68,
+  "asof": "2027-01-01",
+  "days": 69,
   "count": 4,
   "ships": [
    "海警2501",
-   "海警2308",
-   "海警2301",
-   "海警2304"
+   "海警2304",
+   "海警1307",
+   "海警1306"
   ],
   "terr": {
    "date": "2026-12-08",
@@ -130,10 +130,15 @@
     "2026-12-31",
     4,
     68
+   ],
+   [
+    "2027-01-01",
+    4,
+    69
    ]
   ],
-  "src": "沖縄八重山日報",
-  "url": "https://www.yaeyama-nippo.co.jp/article/38199",
+  "src": "宮古新報",
+  "url": "https://miyakoshinpo.com/88137/",
   "coast": "https://www.kaiho.mlit.go.jp/mission/senkaku/senkaku.html"
  },
  "gov": [
@@ -173,5 +178,5 @@
    "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757105.shtml"
   }
  ],
- "updated": "2027-01-01T22:25:57+09:00"
+ "updated": "2027-01-02T06:25:56+09:00"
 }
